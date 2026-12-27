@@ -152,7 +152,9 @@
         "AM-002"
       ],
       "acceptance": "Read docs/generation-social-noxy.md. Implement text/image-to-video adapter interface with provider-specific capability and zero-cost default. Generate at least one reproducible real MP4 when eligible compute is available, run progress/cancel/error tests, report access blockers honestly. Do not wait for all 100 tools.",
-      "state": "pending"
+      "state": "running",
+      "lease": "9355049e971c4a3e9542d706429744a8",
+      "lease_until": "2026-12-27T04:30:28+00:00"
     },
     {
       "id": "AM-NOXY-001",
@@ -355,6 +357,13 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-CINE-003 in Atlas Motion desktop app on Windows 10.0.19045 x64. Integrated verified FFmpeg cinematic renderer (film/vertical/square, grades neutral/cinema/fantasy/dark, deshake, hqdn3d, unsharp, loudnorm, preserving original source) into unified dark metallic UI tab (Cine / Storyboard / 3D) alongside original production templates (game_trailer, character_intro, transformation, combat, anime_episode, short_film), script & character continuity sheets, explicit camera_mode separation (2d_reframe vs genuine 3d_blender/3d_godot camera rigs), shot-level render & single-shot retry without re-rendering full production, OpenTimelineIO (.otio) export, audio/LUFS and SRT/ASS/VTT assembly. Verified with pytest tests/test_cinema_studio.py -v: 2 passed in 43.22s (synthetic gameplay MP4 finished to film/vertical/square preserving original + Anime Short Episode 3-shot storyboard rendered with genuine Blender 5.3.0 headless 3D camera animation, single-shot angle edit & retry verified, full H264/AAC master + film/vertical + .otio + subtitles assembled). Future trends extension kept out of active services per roadmap."
+    },
+    {
+      "time": "2026-12-27T03:30:28+00:00",
+      "task": "AM-GEN-001",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
