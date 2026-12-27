@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas Motion · Perfiles de video</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 65% -30%,#383f4c,transparent 65%),#090a0c;color:#eee;font:15px/1.5 system-ui;min-height:100vh}main{max-width:800px;padding:6vh 5%;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{letter-spacing:.17em;font-size:13px;border-bottom:1px solid #393c44;padding-bottom:18px}h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.04em;margin-bottom:16px}section{background:linear-gradient(135deg,#1b1d22,#101114 65%);padding:clamp(16px,4vw,32px);border:1px solid #36383f;border-radius:20px;box-shadow:inset 0 1px #ffffff18,0 16px 48px #0005}button,textarea,select,.open{background:#0e1014;color:inherit;border:1px solid #41454d;border-radius:10px;font:inherit;padding:11px 14px;cursor:pointer;letter-spacing:normal}select,textarea{display:block;width:100%;margin-top:8px;color-scheme:dark}textarea{resize:vertical;cursor:text}label{display:block;font-weight:500}p,small{color:#afb7c6;font-size:14px}button:hover,.open:hover{border-color:#ccd6eb}button:disabled{opacity:.45;cursor:default}#save{background:linear-gradient(#fafbff,#bac3d1);color:#14171e;font-weight:600}.row{margin-top:18px;justify-content:flex-start}#msg{color:#a8cef7;min-height:1.6em}#hint{margin:8px 0 22px}input{max-width:100%}a{color:#c4d9ff}select:focus,textarea:focus,button:focus-visible,.open:focus-within{outline:2px solid #88bfff}
+</style>
+<main>
+<header><strong>ATLAS MOTION</strong><button id="open">Importar TXT o JSON</button><input hidden type="file" id="file" accept=".json,.txt"></header>
+<h1>Prepará tu video</h1>
+<section>
+<label>Modelo de destino<select id="model"></select></label>
+<p id="hint"></p>
+<label>Prompt<textarea id="prompt" rows="7" placeholder="Describí la escena, el movimiento y la cámara…"></textarea></label>
+<div id="motion" hidden><label>Movimiento en Midjourney<select id="strength"><option value="">Sin especificar</option><option value="low">Suave</option><option value="high">Intenso</option></select></label></div>
+<div class="row"><button id="save">Exportar proyecto</button><button id="copy">Copiar prompt</button><a hidden id="guide" href="https://docs.midjourney.com/hc/en-us/articles/37460773864589-Video" target="_blank" rel="noreferrer">Guía de Midjourney</a></div>
+<div id="msg" role="status"></div>
+</section>
+<p>Preparación local de prompts. El render se hace en el servicio elegido. Esta pantalla no sube archivos ni consume créditos.</p>
+</main>
+<script>
+'use strict';
+const profiles=[
+ ['Universal','Describí el sujeto, la acción y el plano. Podés elegir un destino más adelante.'],
+ ['Midjourney','Usá una imagen inicial en Midjourney. Describí cómo debe moverse y elegí la intensidad.'],
+ ['Runway','Indicá el movimiento del sujeto y el recorrido de la cámara.',['Runway Gen-3']],
+ ['Kling','Separá la acción principal de los detalles que deben mantenerse.'],
+ ['Wan','Describí el plano inicial, la acción y el encuadre final.',['Wan 2.2','Wan2.2']],
+ ['LTX Video','Ordená los movimientos de la escena en secuencia.',['LTX-Video']],
+ ['Sora','Describí la progresión de la escena y los cambios de plano.'],
+ ['Luma Dream Machine','Indicá la profundidad, el desplazamiento y el cierre del plano.',['Luma']],
+ ['Pika Labs','Describí el efecto visual y su evolución durante el plano.',['Pika']]
+];
+const $=id=>document.getElementById(id);
+const model=$('model'), area=$('prompt'), strength=$('strength');
+for(const [name] of profiles) model.add(new Option(name,name));
+let origin='', mode='video', edited=false;
+function refresh(){
+ const mj=model.value==='Midjourney';
+ $('hint').textContent=profiles[model.selectedIndex][1];
+ $('motion').hidden=$('guide').hidden=!mj;
+ $('save').disabled=$('copy').disabled=!area.value.trim();
+ $('msg').textContent='';
+}
+function output(){
+ let text=area.value.trim();
+ if(model.value==='Midjourney' && strength.value)
+   text=text.replace(/(?:^|\s)--motion\s+(low|high)\b/gi,'').trim()+' --motion '+strength.value;
+ return text;
+}
+function project(){
+ return {schema:'atlas-motion/video@1',mode,model:model.value,sourceModel:origin||model.value,
+ promptText:output(),motion:model.value==='Midjourney'?strength.value:'',render:'external'};
+}
+function importProject(data){
+ if(!data||Array.isArray(data)||typeof data!=='object'||(data.schema&&data.schema!=='atlas-motion/video@1')) throw Error('Elegí un único proyecto compatible.');
+ const value=data.promptText??data.output;
+ if(typeof value!=='string'||!value.trim()) throw Error('El archivo no contiene un prompt válido.');
+ const old=data.model??data.aiPlatform??value.match(/Destino previsto: ([^\n]+?)\. Revisar/)?.[1]??'Universal';
+ if(typeof old!=='string') throw Error('Modelo inválido.');
+ const match=profiles.find(([name,,aliases=[]])=>[name,...aliases].some(x=>x.toLowerCase()===old.trim().toLowerCase()));
+ origin=typeof data.sourceModel==='string'?data.sourceModel:old;
+ mode=['video','animacion','cinematica'].includes(data.mode)?data.mode:'video';
+ model.value=match?.[0]??'Universal';
+ strength.value=match?.[0]==='Midjourney'&&['low','high'].includes(data.motion)?data.motion:'';
+ area.value=strength.value?value.replace(new RegExp(' --motion '+strength.value+'$'),''):value;
+ edited=false;refresh();
+ $('msg').textContent=match?'Prompt importado.':'Destino sin perfil de video. Conservamos el texto en Universal.';
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  if(f.size>1048576)throw Error('Elegí un archivo de hasta 1 MB.');
+  const raw=await f.text();
+  if(edited&&!confirm('¿Reemplazar el prompt editado?'))return;
+  importProject(/\.json$/i.test(f.name)?JSON.parse(raw):{promptText:raw});
+ }catch(err){$('msg').textContent=err instanceof SyntaxError?'El JSON no es válido.':err.message;}
+};
+$('open').onclick=()=>$('file').click();
+area.oninput=strength.onchange=()=>{edited=true;refresh()};
+model.onchange=()=>{
+ edited=true;strength.value='';
+ area.value=area.value.replace(/(Destino previsto: )[^\n]+?(\. Revisar sintaxis y límites propios del servicio antes de generar\.)/,'$1'+model.value+'$2');
+ refresh();
+};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(output());$('msg').textContent='Prompt copiado.'}
+ catch{$('msg').textContent='El navegador bloqueó el portapapeles. Usá Exportar proyecto.'}
+};
+$('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(project(),null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='atlas-motion.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+refresh();
+</script>
+</html>
