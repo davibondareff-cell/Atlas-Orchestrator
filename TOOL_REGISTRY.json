@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "target_verified_integrations": 100,
+  "tools": [],
+  "counting_rule": "Count an entry only after a compatible version is installed, license reviewed and its integration smoke-tested; duplicate capabilities alone do not satisfy the target.",
+  "required_fields": ["id", "upstream_url", "version", "license", "purpose", "resource_requirements", "installation_status", "test_evidence"]
+}

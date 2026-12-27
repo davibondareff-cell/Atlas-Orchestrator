@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "AO-001",
+      "role": "gpt",
+      "title": "Implement shared coordination foundation",
+      "state": "done",
+      "depends_on": [],
+      "acceptance": "Working dependency and lease queue, CLI, handoff protocol and automated local tests.",
+      "evidence": "Source and handoff protocol implemented; 8 unit tests passed in Python 3.12 locally; queue validation and role-specific handoff inspection passed. A temporary local Git remote also confirmed claim, publish, completion and next-role relay."
+    },
+    {
+      "id": "AO-002",
+      "role": "antigravity",
+      "title": "Connect the actual desktop development environment",
+      "state": "pending",
+      "depends_on": [
+        "AO-001"
+      ],
+      "acceptance": "Clone, run tests on Windows, publish a claim and completion with evidence. Locate existing PromptAtlas without changing it."
+    },
+    {
+      "id": "AM-001",
+      "role": "gpt",
+      "title": "Define Atlas Motion architecture and PromptAtlas integration",
+      "state": "pending",
+      "depends_on": [
+        "AO-002"
+      ],
+      "acceptance": "Document validated integration contract, project boundaries, resource budget, UX and acceptance criteria using actual PromptAtlas environment findings."
+    },
+    {
+      "id": "AM-002",
+      "role": "antigravity",
+      "title": "Implement Atlas Motion foundation",
+      "state": "pending",
+      "depends_on": [
+        "AM-001"
+      ],
+      "acceptance": "Original minimal dark metallic UI, project import/export and verified local editor shell."
+    },
+    {
+      "id": "AM-003",
+      "role": "gpt",
+      "title": "Audit candidate audiovisual tools",
+      "state": "pending",
+      "depends_on": [
+        "AM-001"
+      ],
+      "acceptance": "Evaluate at least 100 relevant candidates individually for license, platform, resource needs, maintenance and real functionality. No candidate is counted as installed."
+    },
+    {
+      "id": "AM-004",
+      "role": "antigravity",
+      "title": "Implement and test audiovisual tool integrations",
+      "state": "pending",
+      "depends_on": [
+        "AM-002",
+        "AM-003"
+      ],
+      "acceptance": "Install and smoke-test 100 useful compatible tools or report specific blockers individually; never run unknown scripts blindly."
+    },
+    {
+      "id": "AM-005",
+      "role": "antigravity",
+      "title": "Deliver generation, editing and export pipeline",
+      "state": "pending",
+      "depends_on": [
+        "AM-004"
+      ],
+      "acceptance": "Verify end-to-end project transfer, generation, editing and MP4 export without undeclared costs; report provider and hardware limitations."
+    },
+    {
+      "id": "AM-006",
+      "role": "gpt",
+      "title": "Audit release and hand off correction tasks",
+      "state": "pending",
+      "depends_on": [
+        "AM-005"
+      ],
+      "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
+    }
+  ],
+  "events": []
+}
