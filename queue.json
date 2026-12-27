@@ -33,6 +33,17 @@
       "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers."
     },
     {
+      "id": "AM-POLISH-002",
+      "role": "antigravity",
+      "title": "Install and integrate Final Polish tools into Windows editor",
+      "state": "pending",
+      "depends_on": [
+        "AM-POLISH-001",
+        "AM-CINE-003"
+      ],
+      "acceptance": "Read docs/final-polish.md. Reuse existing tools; audit and install suitable new lightweight QC/restoration tools, license checks, GPU/storage tests, individual smoke-test evidence. Integrate before/after preview, optional filters, issue timestamps and per-plan regeneration handoff. Never apply loss-inducing changes automatically or claim 4K AI enhancement without actual verification."
+    },
+    {
       "id": "AM-001",
       "role": "gpt",
       "title": "Define Atlas Motion architecture and PromptAtlas integration",
@@ -218,24 +229,12 @@
       "id": "AM-POLISH-001",
       "role": "gpt",
       "title": "Implement real finishing tools and automated video quality review",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AM-CINE-001"
       ],
       "acceptance": "Add local quality inspection (black/frozen frames, silence, format and objective aligned-source metrics) and optional debanding, deflicker, high-quality resampling and interpolation; validate with synthetic media.",
-      "lease": "polish-1798342728748",
-      "lease_until": "2026-12-27T04:38:48.748Z"
-    },
-    {
-      "id": "AM-POLISH-002",
-      "role": "antigravity",
-      "title": "Install and integrate Final Polish tools into Windows editor",
-      "state": "pending",
-      "depends_on": [
-        "AM-POLISH-001",
-        "AM-CINE-003"
-      ],
-      "acceptance": "Read docs/final-polish.md. Reuse existing tools; audit and install suitable new lightweight QC/restoration tools, license checks, GPU/storage tests, individual smoke-test evidence. Integrate before/after preview, optional filters, issue timestamps and per-plan regeneration handoff. Never apply loss-inducing changes automatically or claim 4K AI enhancement without actual verification."
+      "evidence": "Published integrations/polish.py, test_polish.py and docs/final-polish.md. Three tests passed against FFmpeg 7.1.6: black/freeze/silence detection on synthetic footage, loudness/format analysis, identical-source SSIM/PSNR comparison, deband/deflicker/audio normalization render, 24->30 fps interpolated MP4, Lanczos 720p export, original retained. Nine new candidate tools/runtime variants documented, not installed. Windows UI integration and GPU tests pending AM-POLISH-002."
     }
   ],
   "events": [
@@ -483,6 +482,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:40:47.766Z",
+      "task": "AM-POLISH-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "Published integrations/polish.py, test_polish.py and docs/final-polish.md. Three tests passed against FFmpeg 7.1.6: black/freeze/silence detection on synthetic footage, loudness/format analysis, identical-source SSIM/PSNR comparison, deband/deflicker/audio normalization render, 24->30 fps interpolated MP4, Lanczos 720p export, original retained. Nine new candidate tools/runtime variants documented, not installed. Windows UI integration and GPU tests pending AM-POLISH-002."
     }
   ]
 }
