@@ -14,11 +14,13 @@
       "id": "AO-002",
       "role": "antigravity",
       "title": "Connect the actual desktop development environment",
-      "state": "pending",
+      "state": "running",
       "depends_on": [
         "AO-001"
       ],
-      "acceptance": "Clone, run tests on Windows, publish a claim and completion with evidence. Locate existing PromptAtlas without changing it."
+      "acceptance": "Clone, run tests on Windows, publish a claim and completion with evidence. Locate existing PromptAtlas without changing it.",
+      "lease": "cccbd759d3a84b68b0782e0cfb2f0dac",
+      "lease_until": "2026-12-27T04:02:46+00:00"
     },
     {
       "id": "AM-001",
@@ -82,5 +84,13 @@
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     }
   ],
-  "events": []
+  "events": [
+    {
+      "time": "2026-12-27T03:02:46+00:00",
+      "task": "AO-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
+    }
+  ]
 }
