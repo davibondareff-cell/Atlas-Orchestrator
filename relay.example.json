@@ -1,0 +1,14 @@
+{
+  "queue_clone": "C:/Atlas/queue",
+  "expected_origin": "https://github.com/davibondareff-cell/Atlas-Orchestrator.git",
+  "state_dir": "C:/Atlas/private-relay",
+  "account_overages_disabled": false,
+  "timeout_minutes": 20,
+  "poll_seconds": 60,
+  "quota_retry_seconds": 21600,
+  "workers": {
+    "gpt": {"enabled": false, "workspace": "C:/Atlas/gpt-work"},
+    "antigravity": {"enabled": false, "workspace": "C:/Atlas/motion-work"}
+  },
+  "approved_tasks": {}
+}
