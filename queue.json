@@ -37,12 +37,14 @@
       "id": "AM-POLISH-002",
       "role": "antigravity",
       "title": "Install and integrate Final Polish tools into Windows editor",
-      "state": "pending",
+      "state": "running",
       "depends_on": [
         "AM-POLISH-001",
         "AM-CINE-003"
       ],
-      "acceptance": "Read docs/final-polish.md. Reuse existing tools; audit and install suitable new lightweight QC/restoration tools, license checks, GPU/storage tests, individual smoke-test evidence. Integrate before/after preview, optional filters, issue timestamps and per-plan regeneration handoff. Never apply loss-inducing changes automatically or claim 4K AI enhancement without actual verification."
+      "acceptance": "Read docs/final-polish.md. Reuse existing tools; audit and install suitable new lightweight QC/restoration tools, license checks, GPU/storage tests, individual smoke-test evidence. Integrate before/after preview, optional filters, issue timestamps and per-plan regeneration handoff. Never apply loss-inducing changes automatically or claim 4K AI enhancement without actual verification.",
+      "lease": "14855f112ea64875b78f1bce001aa19c",
+      "lease_until": "2026-12-27T04:43:50+00:00"
     },
     {
       "id": "AM-001",
@@ -510,6 +512,13 @@
       "role": "antigravity",
       "action": "blocked",
       "detail": "Windows verification completed up to mandatory human billing gate (docs/automatic-relay.md Step 3). Verified: (1) py -m unittest discover -s tests -v -> 12 passed in 14.432s on Windows (8 core + 4 relay tests); (2) native Windows executables verified with account_env() via relay.check_session: gpt -> native codex-cli 0.179.0 (Logged in using ChatGPT; PATH shim codex.cmd bypassed with native .exe) and antigravity -> native agy.exe 1.6.3 (Google OAuth session verified); (3) private relay config drafted outside all Git repos with account_overages_disabled=false and workers disabled, and relay.py doctor confirmed refusal to launch until overage confirmation. Blocker requiring human confirmation before live pilot & Task Scheduler activation: confirm in OpenAI/ChatGPT and Google Antigravity account billing portals that paid overages/PAYG are disabled and Antigravity terminal sandbox is enabled, then approve setting account_overages_disabled=true and enabling the bounded pilot."
+    },
+    {
+      "time": "2026-12-27T03:43:50+00:00",
+      "task": "AM-POLISH-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
