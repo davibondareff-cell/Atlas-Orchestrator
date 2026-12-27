@@ -25,14 +25,13 @@
       "id": "AO-AUTO-002",
       "role": "antigravity",
       "title": "Verify and activate account-authenticated relay on Windows",
-      "state": "running",
+      "state": "blocked",
       "depends_on": [
         "AO-AUTO-001",
         "AO-002"
       ],
       "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers.",
-      "lease": "ba045cd6cf474721bbf9e99181f60f1a",
-      "lease_until": "2026-12-27T04:41:36+00:00"
+      "reason": "Windows verification completed up to mandatory human billing gate (docs/automatic-relay.md Step 3). Verified: (1) py -m unittest discover -s tests -v -> 12 passed in 14.432s on Windows (8 core + 4 relay tests); (2) native Windows executables verified with account_env() via relay.check_session: gpt -> native codex-cli 0.179.0 (Logged in using ChatGPT; PATH shim codex.cmd bypassed with native .exe) and antigravity -> native agy.exe 1.6.3 (Google OAuth session verified); (3) private relay config drafted outside all Git repos with account_overages_disabled=false and workers disabled, and relay.py doctor confirmed refusal to launch until overage confirmation. Blocker requiring human confirmation before live pilot & Task Scheduler activation: confirm in OpenAI/ChatGPT and Google Antigravity account billing portals that paid overages/PAYG are disabled and Antigravity terminal sandbox is enabled, then approve setting account_overages_disabled=true and enabling the bounded pilot."
     },
     {
       "id": "AM-POLISH-002",
@@ -504,6 +503,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:43:09+00:00",
+      "task": "AO-AUTO-002",
+      "role": "antigravity",
+      "action": "blocked",
+      "detail": "Windows verification completed up to mandatory human billing gate (docs/automatic-relay.md Step 3). Verified: (1) py -m unittest discover -s tests -v -> 12 passed in 14.432s on Windows (8 core + 4 relay tests); (2) native Windows executables verified with account_env() via relay.check_session: gpt -> native codex-cli 0.179.0 (Logged in using ChatGPT; PATH shim codex.cmd bypassed with native .exe) and antigravity -> native agy.exe 1.6.3 (Google OAuth session verified); (3) private relay config drafted outside all Git repos with account_overages_disabled=false and workers disabled, and relay.py doctor confirmed refusal to launch until overage confirmation. Blocker requiring human confirmation before live pilot & Task Scheduler activation: confirm in OpenAI/ChatGPT and Google Antigravity account billing portals that paid overages/PAYG are disabled and Antigravity terminal sandbox is enabled, then approve setting account_overages_disabled=true and enabling the bounded pilot."
     }
   ]
 }
