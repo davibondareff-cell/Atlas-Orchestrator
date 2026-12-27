@@ -164,7 +164,9 @@
         "AM-002"
       ],
       "acceptance": "Read docs/generation-social-noxy.md. Implement persistent authenticated local interface and job lifecycle; expose create/import/generate/export/prepare/schedule/cancel/status, with mocks for unavailable providers. Respect local project boundaries, cost and publication policies. Verify NOXY integration against real available runtime; do not claim real access with mocks.",
-      "state": "pending"
+      "state": "running",
+      "lease": "3fcd73832119488b9ed0752edcb584c0",
+      "lease_until": "2026-12-27T04:34:16+00:00"
     },
     {
       "id": "AM-REF-001",
@@ -415,6 +417,13 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-SOCIAL-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented official-API contract adapters and SQLite-persisted SocialPublishingManager (/api/social/platforms, /accounts, /posts/prepare, /execute, /pause, /resume, /cancel, /retry, /reconcile, /scheduler/tick) covering YouTube Data API v3 (videos.insert), Instagram Reels Graph API, TikTok Content Posting API and Facebook Reels/Video Graph API. Supports direct MP4 validation & preparation without prior editing, manual vs opt-in scheduled publishing, explicit account authorization & allow_auto_publish policy enforcement (HTTP 403 without consent), SHA-256 deduplication (HTTP 409 on duplicate), pause/resume/cancel/retry, confirmed provider_post_id persistence, pending_reconciliation state on ambiguous responses, and OAuth tokens resolved strictly via local environment variables outside Git. Verified with pytest tests/test_social_publishing.py -v: 2 passed in 5.49s using deterministic mock transports only. Real social uploads remain disabled until user connects authorized accounts and sets local OAuth credentials."
+    },
+    {
+      "time": "2026-12-27T03:34:16+00:00",
+      "task": "AM-NOXY-001",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
