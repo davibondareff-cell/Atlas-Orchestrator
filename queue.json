@@ -102,9 +102,8 @@
         "AO-001"
       ],
       "acceptance": "Build and test FFmpeg local renderer with grades, cleanup, stabilization and horizontal/vertical/square profiles; distinguish editing from genuine new camera viewpoints.",
-      "state": "running",
-      "lease": "cine-gpt-1798341103269",
-      "lease_until": "2026-12-27T04:11:43.269Z"
+      "state": "done",
+      "evidence": "integrations/cinema.py and integrations/test_cinema.py, tested with FFmpeg 7.1.6 in Linux: 2 tests passed; 3 synthetic H264 MP4 preview renders in landscape, vertical and square with stabilization, denoise, grade and sharpening. Original retained; Windows and actual social uploads pending. CLI is separate from desktop editor until AM-CINE-003."
     },
     {
       "id": "AM-CINE-002",
@@ -216,6 +215,13 @@
       "role": "antigravity",
       "action": "submitted",
       "detail": "Game cinematics expansion"
+    },
+    {
+      "time": "2026-12-27T03:13:12.039Z",
+      "task": "AM-CINE-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "integrations/cinema.py and integrations/test_cinema.py, tested with FFmpeg 7.1.6 in Linux: 2 tests passed; 3 synthetic H264 MP4 preview renders in landscape, vertical and square with stabilization, denoise, grade and sharpening. Original retained; Windows and actual social uploads pending. CLI is separate from desktop editor until AM-CINE-003."
     }
   ]
 }
