@@ -25,11 +25,13 @@
       "id": "AM-001",
       "role": "gpt",
       "title": "Define Atlas Motion architecture and PromptAtlas integration",
-      "state": "pending",
+      "state": "running",
       "depends_on": [
         "AO-002"
       ],
-      "acceptance": "Document validated integration contract, project boundaries, resource budget, UX and acceptance criteria using actual PromptAtlas environment findings."
+      "acceptance": "Document validated integration contract, project boundaries, resource budget, UX and acceptance criteria using actual PromptAtlas environment findings.",
+      "lease": "integration-1798340702060",
+      "lease_until": "2026-12-27T04:05:02.060Z"
     },
     {
       "id": "AM-002",
@@ -86,13 +88,12 @@
       "id": "AM-VIDEO",
       "title": "Build portable video profile selector for Atlas Motion",
       "role": "gpt",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AO-001"
       ],
       "acceptance": "Map PromptAtlas video destinations and test selection, import and export without provider charges.",
-      "lease": "am-video-1798340638177",
-      "lease_until": "2026-12-27T04:03:58.177Z"
+      "evidence": "integrations/video.html published at 80e4bbe. Node logic tests passed. Desktop browser integration and external rendering remain unverified."
     }
   ],
   "events": [
@@ -116,6 +117,20 @@
       "role": "gpt",
       "action": "claimed",
       "detail": "Independent selector for application integration"
+    },
+    {
+      "time": "2026-12-27T03:05:02.060Z",
+      "task": "AM-VIDEO",
+      "role": "gpt",
+      "action": "done",
+      "detail": "integrations/video.html published at 80e4bbe. Node logic tests passed. Desktop browser integration and external rendering remain unverified."
+    },
+    {
+      "time": "2026-12-27T03:05:02.060Z",
+      "task": "AM-001",
+      "role": "gpt",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
