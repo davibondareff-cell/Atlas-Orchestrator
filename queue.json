@@ -36,13 +36,12 @@
       "id": "AM-002",
       "role": "antigravity",
       "title": "Implement Atlas Motion foundation",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AM-001"
       ],
       "acceptance": "Original minimal dark metallic UI, project import/export and verified local editor shell. Integrate integrations/video.html into the same editor per docs/atlas-motion.md and verify in Windows, including import, selection and export. Report provider render status separately.",
-      "lease": "9a1fa0c4f64a43c0be6018d6e2f7811d",
-      "lease_until": "2026-12-27T04:24:38+00:00"
+      "evidence": "Completed AM-002 in standalone desktop Atlas Motion editor on Windows 10.0.19045 x64. Integrated integrations/video.html selector and atlas-motion/video@1 exchange logic directly into the unified dark metallic UI (single open project, single prompt/mode/model source of truth), set MAX_CONCURRENT_JOBS=1 and MIN_FREE_DISK_MB=300 resource guardrails. Verified: (1) node integrations/video.test.cjs -> PASS; (2) real headless Chromium browser acceptance test on Windows -> PASS for desktop (1280x800) & mobile (390x844, 0 horizontal overflow), keyboard Tab focus, Runway Gen-3 -> Runway normalization preserving sourceModel, PromptLab TXT import -> Midjourney --motion low -> real browser download (atlas-motion.json, schema=atlas-motion/video@1, render=external) -> reopen single --motion -> switch to Kling strips --motion, corrupted JSON preserves prior prompt with error banner, clipboard copy OK, and 0 outbound external provider requests fired. Provider render status (reported separately): external cloud render providers (Midjourney/Runway/Kling/Sora/etc.) are NOT auto-invoked and remain unverified pending explicit user authorization/credentials; local FFmpeg preview rendering is verified separately."
     },
     {
       "id": "AM-003",
@@ -328,6 +327,13 @@
       "role": "gpt",
       "action": "claimed",
       "detail": "Implement local reference analysis and reusable creative templates"
+    },
+    {
+      "time": "2026-12-27T03:26:47+00:00",
+      "task": "AM-002",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-002 in standalone desktop Atlas Motion editor on Windows 10.0.19045 x64. Integrated integrations/video.html selector and atlas-motion/video@1 exchange logic directly into the unified dark metallic UI (single open project, single prompt/mode/model source of truth), set MAX_CONCURRENT_JOBS=1 and MIN_FREE_DISK_MB=300 resource guardrails. Verified: (1) node integrations/video.test.cjs -> PASS; (2) real headless Chromium browser acceptance test on Windows -> PASS for desktop (1280x800) & mobile (390x844, 0 horizontal overflow), keyboard Tab focus, Runway Gen-3 -> Runway normalization preserving sourceModel, PromptLab TXT import -> Midjourney --motion low -> real browser download (atlas-motion.json, schema=atlas-motion/video@1, render=external) -> reopen single --motion -> switch to Kling strips --motion, corrupted JSON preserves prior prompt with error banner, clipboard copy OK, and 0 outbound external provider requests fired. Provider render status (reported separately): external cloud render providers (Midjourney/Runway/Kling/Sora/etc.) are NOT auto-invoked and remain unverified pending explicit user authorization/credentials; local FFmpeg preview rendering is verified separately."
     }
   ]
 }
