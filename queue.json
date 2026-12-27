@@ -111,7 +111,8 @@
         "AM-REF-002",
         "AM-POLISH-002",
         "AM-DIRECTOR-002",
-        "AM-DIRECTOR-TOOLS"
+        "AM-DIRECTOR-TOOLS",
+        "AM-BENCH-002"
       ],
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     },
@@ -275,6 +276,29 @@
       "acceptance": "Use docs/phase-tool-catalog.json; target at least 100 independently useful installations, with real tests and license/resource review. Reconcile existing verified registry entries; collaborate with GPT audit AM-003 in batches. Start lightweight native tools, including MLT and ImageMagick if compatible, defer incompatible/heavy candidates and evaluate alternatives. Update TOOL_REGISTRY.json, no paid fallback, no duplicate or dependency-only counts.",
       "lease": "3be95051e0d34c65b962ce707ef8ea71",
       "lease_until": "2026-12-27T04:56:24+00:00"
+    },
+    {
+      "id": "AM-BENCH-001",
+      "role": "gpt",
+      "state": "done",
+      "title": "Implement matched generative video benchmark",
+      "depends_on": [
+        "AM-DIRECTOR-001",
+        "AM-POLISH-001"
+      ],
+      "acceptance": "Six original cases, transparent metadata, subjective rubric and objective inspection without invented ratings.",
+      "evidence": "docs/model-benchmark.json and model_benchmark.py published. 3 unit tests + actual synthetic control inspection passed. No external generation performed."
+    },
+    {
+      "id": "AM-BENCH-002",
+      "role": "antigravity",
+      "state": "pending",
+      "title": "Run matched video model benchmarks using authorized no-extra-cost access",
+      "depends_on": [
+        "AM-BENCH-001",
+        "AM-GEN-001"
+      ],
+      "acceptance": "Read docs/model-benchmark.md. Validate authorized free access, licenses and compute, run identical original test cases on eligible engines, collect actual outputs/metadata privately and honest blocked statuses. Use same references for each matched case and independent human rubric. No automatic paid service use, no claims of parity without comparable results."
     }
   ],
   "events": [
@@ -599,6 +623,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:56:52.094Z",
+      "task": "AM-BENCH-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "Suite and control inspection verified"
     }
   ]
 }
