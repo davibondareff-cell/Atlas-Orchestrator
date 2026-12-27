@@ -131,7 +131,9 @@
         "AM-CINE-002"
       ],
       "acceptance": "Integrate renderer into existing editor with original storyboard, shot controls, perspective/real camera separation and continuity references. Test game footage and exports on Windows. Include original anime, short-film and episode workflows with script, scenes, shot-level generation/retries, character continuity, audio/subtitles and final assembly; see docs/longform-and-trend-extension.md. Future trends extension stays in roadmap until explicitly activated.",
-      "state": "pending"
+      "state": "running",
+      "lease": "ee14237fa51f4fe79111ae0fc27c811a",
+      "lease_until": "2026-12-27T04:27:07+00:00"
     },
     {
       "id": "AM-SOCIAL-001",
@@ -334,6 +336,13 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-002 in standalone desktop Atlas Motion editor on Windows 10.0.19045 x64. Integrated integrations/video.html selector and atlas-motion/video@1 exchange logic directly into the unified dark metallic UI (single open project, single prompt/mode/model source of truth), set MAX_CONCURRENT_JOBS=1 and MIN_FREE_DISK_MB=300 resource guardrails. Verified: (1) node integrations/video.test.cjs -> PASS; (2) real headless Chromium browser acceptance test on Windows -> PASS for desktop (1280x800) & mobile (390x844, 0 horizontal overflow), keyboard Tab focus, Runway Gen-3 -> Runway normalization preserving sourceModel, PromptLab TXT import -> Midjourney --motion low -> real browser download (atlas-motion.json, schema=atlas-motion/video@1, render=external) -> reopen single --motion -> switch to Kling strips --motion, corrupted JSON preserves prior prompt with error banner, clipboard copy OK, and 0 outbound external provider requests fired. Provider render status (reported separately): external cloud render providers (Midjourney/Runway/Kling/Sora/etc.) are NOT auto-invoked and remain unverified pending explicit user authorization/credentials; local FFmpeg preview rendering is verified separately."
+    },
+    {
+      "time": "2026-12-27T03:27:07+00:00",
+      "task": "AM-CINE-003",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
