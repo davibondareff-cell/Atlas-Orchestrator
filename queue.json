@@ -117,9 +117,8 @@
         "AO-002"
       ],
       "acceptance": "Read docs/cinematic-handoff.md. Verify existing tools and install priority light tools in isolated environments. Measure storage and RAM, validate licenses, record versions and individual smoke tests. Work independently of full 100-tool audit.",
-      "state": "running",
-      "lease": "010a345346ce4e8d9b2fd360432caa1a",
-      "lease_until": "2026-12-27T04:19:53+00:00"
+      "state": "done",
+      "evidence": "Completed AM-CINE-002 on Windows 10.0.19045 x64 (Python 3.12.16 isolated venv; free disk 4.88 GB, free RAM ~1.2 GB; OTIO+OCIO install delta 14.8 MB). Recorded 22 individually verified non-duplicate audiovisual tools and 11 honestly deferred/remote-only candidates in TOOL_REGISTRY.json (zero private paths/secrets). Highlights: reused FFmpeg 9.0.2 (integrations/test_cinema.py passed: 2 tests, 3 H264 MP4 renders film/vertical/square), Blender 5.3.0 headless (rendered 2 distinct 3D camera perspectives 28mm wide vs 55mm low-angle hero), Godot 4.8-stable headless verified; verified PySceneDetect 0.7.4 (2-shot cut detection), OpenCV 5.1.0 (motion delta peak 99.59), PyAV 19.1.0 (H264 R/W), MoviePy 1.0.3 (clip concat), OpenTimelineIO 0.18.1 (.otio round-trip), OpenColorIO 2.6.0 (ACES 1.3 sRGB->ACEScg), pysubs2 1.9.1 (SRT->ASS exact timing), MediaInfo/pymediainfo 8.0.0 (AVC inspect), plus 11 light audio/motion/3D/TTS/cloud tools. Heavy GPU/weight tools (Real-ESRGAN, RIFE, Depth-Anything-V2, LivePortrait, faster-whisper, Postiz, Shotcut, OBS) documented as deferred/remote-only per hardware & disk budget."
     },
     {
       "id": "AM-CINE-003",
@@ -304,6 +303,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:23:43+00:00",
+      "task": "AM-CINE-002",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-CINE-002 on Windows 10.0.19045 x64 (Python 3.12.16 isolated venv; free disk 4.88 GB, free RAM ~1.2 GB; OTIO+OCIO install delta 14.8 MB). Recorded 22 individually verified non-duplicate audiovisual tools and 11 honestly deferred/remote-only candidates in TOOL_REGISTRY.json (zero private paths/secrets). Highlights: reused FFmpeg 9.0.2 (integrations/test_cinema.py passed: 2 tests, 3 H264 MP4 renders film/vertical/square), Blender 5.3.0 headless (rendered 2 distinct 3D camera perspectives 28mm wide vs 55mm low-angle hero), Godot 4.8-stable headless verified; verified PySceneDetect 0.7.4 (2-shot cut detection), OpenCV 5.1.0 (motion delta peak 99.59), PyAV 19.1.0 (H264 R/W), MoviePy 1.0.3 (clip concat), OpenTimelineIO 0.18.1 (.otio round-trip), OpenColorIO 2.6.0 (ACES 1.3 sRGB->ACEScg), pysubs2 1.9.1 (SRT->ASS exact timing), MediaInfo/pymediainfo 8.0.0 (AVC inspect), plus 11 light audio/motion/3D/TTS/cloud tools. Heavy GPU/weight tools (Real-ESRGAN, RIFE, Depth-Anything-V2, LivePortrait, faster-whisper, Postiz, Shotcut, OBS) documented as deferred/remote-only per hardware & disk budget."
     }
   ]
 }
