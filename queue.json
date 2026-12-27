@@ -255,13 +255,15 @@
       "id": "AM-DIRECTOR-002",
       "role": "antigravity",
       "title": "Integrate Director continuity, editing and Blender compositing in Atlas Motion",
-      "state": "pending",
+      "state": "running",
       "depends_on": [
         "AM-DIRECTOR-001",
         "AM-CINE-003",
         "AM-REF-002"
       ],
-      "acceptance": "Read docs/director-editing.md. Reuse installed Blender, FFmpeg, OTIO, MoviePy, OpenCV; integrate real edits, narrative continuity, original scene/background cameras and compositing. Review additional candidate tools and install only verified compatible additions. Validate on Windows and distinguish deterministic state checks from semantic video verification. Use docs/phase-tool-catalog.json as phased installation backlog, at least 100 verified independent tools across the phase; 23 prior registry matches must be verified for actual integration. Install lightweight tools in batches and report individual blockers, not candidates as installs."
+      "acceptance": "Read docs/director-editing.md. Reuse installed Blender, FFmpeg, OTIO, MoviePy, OpenCV; integrate real edits, narrative continuity, original scene/background cameras and compositing. Review additional candidate tools and install only verified compatible additions. Validate on Windows and distinguish deterministic state checks from semantic video verification. Use docs/phase-tool-catalog.json as phased installation backlog, at least 100 verified independent tools across the phase; 23 prior registry matches must be verified for actual integration. Install lightweight tools in batches and report individual blockers, not candidates as installs.",
+      "lease": "97993f654caf4bfa956831406109cfab",
+      "lease_until": "2026-12-27T04:54:04+00:00"
     },
     {
       "id": "AM-DIRECTOR-TOOLS",
@@ -575,6 +577,13 @@
       "role": "gpt",
       "action": "done",
       "detail": "Published director.py, montage.py, blender_background.py, tests and docs. 3 director/montage tests passed: continuity flags and prompts, real MP4 with trim/animated zoom/half-speed/dissolve/cut, chroma key on synthetic footage. Blender 4.3.2 CPU rendered original 320x180 background PNG at 32 samples. MLT rendered a synthetic MP4; ImageMagick resized background; MediaInfo read duration. These reuse Linux tools, not new Windows installations. Catalog contains 108 candidates; 23 prior Windows verified registry matches. Semantic video verification and Windows integration pending."
+    },
+    {
+      "time": "2026-12-27T03:54:04+00:00",
+      "task": "AM-DIRECTOR-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
