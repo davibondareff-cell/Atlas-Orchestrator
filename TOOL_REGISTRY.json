@@ -1,7 +1,357 @@
 {
   "schema": 1,
   "target_verified_integrations": 100,
-  "tools": [],
+  "tools": [
+    {
+      "id": "ffmpeg",
+      "upstream_url": "https://github.com/FFmpeg/FFmpeg",
+      "version": "9.0.2-essentials_build-www.gyan.dev",
+      "license": "LGPL-2.1-or-later / GPL-2.0-or-later (CLI isolated)",
+      "purpose": "Editing, color grading, stabilization, denoise, audio loudness, social format MP4 rendering",
+      "resource_requirements": "Reused existing Windows binary; low RAM (<120 MB for 1080p/preview), CPU-only x264",
+      "installation_status": "installed_verified",
+      "test_evidence": "Reused FFmpeg 9.0.2-essentials_build-www.gyan.dev; verified filters (deshake,hqdn3d,eq,unsharp,loudnorm); integrations/test_cinema.py passed (2 tests, 3 synthetic H264 MP4 renders: film/vertical/square) on Windows."
+    },
+    {
+      "id": "pyscenedetect",
+      "upstream_url": "https://github.com/Breakthrough/PySceneDetect",
+      "version": "0.7.4",
+      "license": "BSD-3-Clause",
+      "purpose": "Automatic scene cut detection and shot boundary extraction for editing and trailers",
+      "resource_requirements": "Python 3.12 venv; lightweight CPU (<100 MB RAM)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Detected 2 shots across 2.0s synthetic hard-cut MP4 (0.00s-1.00s, 1.00s-2.00s)."
+    },
+    {
+      "id": "opencv",
+      "upstream_url": "https://github.com/opencv/opencv",
+      "version": "5.1.0",
+      "license": "Apache-2.0",
+      "purpose": "2D motion analysis, tracking, optical flow, framing and frame transforms",
+      "resource_requirements": "Python 3.12 venv (opencv-python-headless); CPU, ~80-150 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Read 48 frames from synthetic MP4; detected motion delta peak=99.59 mean=3.66."
+    },
+    {
+      "id": "pyav",
+      "upstream_url": "https://github.com/PyAV-Org/PyAV",
+      "version": "19.1.0",
+      "license": "BSD-3-Clause",
+      "purpose": "Direct Pythonic FFmpeg frame decoding, encoding and container muxing",
+      "resource_requirements": "Python 3.12 venv; low RAM (<100 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Decoded 12 frames and encoded playable H264 MP4 (2392 bytes)."
+    },
+    {
+      "id": "moviepy",
+      "upstream_url": "https://github.com/Zulko/moviepy",
+      "version": "1.0.3",
+      "license": "MIT",
+      "purpose": "Programmatic non-linear clip concatenation, titles and timeline compositing",
+      "resource_requirements": "Python 3.12 venv; moderate RAM (~150 MB on 720p)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Concatenated 2 synthetic clips (0.8s total) into H264 MP4 (2140 bytes)."
+    },
+    {
+      "id": "opentimelineio",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "version": "0.18.1",
+      "license": "Apache-2.0",
+      "purpose": "Open-standard editorial timeline interchange (.otio) for game trailers and NLE handoff",
+      "resource_requirements": "Python 3.12 venv; <10 MB disk, minimal RAM (<40 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Round-trip .otio timeline write/read verified (2 video shots, 120 frames @24fps, 3699 bytes)."
+    },
+    {
+      "id": "opencolorio",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+      "version": "2.6.0",
+      "license": "BSD-3-Clause",
+      "purpose": "Production ACES/sRGB color management and LUT color transforms",
+      "resource_requirements": "Python 3.12 venv; ~5 MB wheel, low RAM (<50 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Loaded built-in ACES 1.3 studio config and transformed sRGB->ACEScg RGB ([0.1492, 0.0618, 0.0225])."
+    },
+    {
+      "id": "pysubs2",
+      "upstream_url": "https://github.com/tkarabela/pysubs2",
+      "version": "1.9.1",
+      "license": "MIT",
+      "purpose": "SRT/ASS/VTT subtitle conversion, styling and timestamp-preserving caption workflows",
+      "resource_requirements": "Python 3.12 venv; negligible disk/RAM (<20 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Converted SRT->ASS and verified exact timestamps preserved (500ms-2250ms)."
+    },
+    {
+      "id": "mediainfo",
+      "upstream_url": "https://github.com/MediaArea/MediaInfo",
+      "version": "pymediainfo-8.0.0",
+      "license": "BSD-2-Clause / MIT (pymediainfo wrapper)",
+      "purpose": "Deep container, stream, codec, color-space and bitrate metadata inspection",
+      "resource_requirements": "Python 3.12 venv with bundled MediaInfo library; ~5 MB disk, <30 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Inspected synthetic MP4: format=AVC, 320x180, fps=24.000."
+    },
+    {
+      "id": "blender",
+      "upstream_url": "https://github.com/blender/blender",
+      "version": "5.3.0",
+      "license": "GPL-3.0-or-later (isolated CLI subprocess)",
+      "purpose": "Genuine 3D camera rigs, multi-angle perspective renders, character/scene cinematics",
+      "resource_requirements": "Reused existing Windows installation; Workbench CPU/iGPU headless render uses ~250 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Reused Blender 5.3.0 headless; rendered 2 distinct 3D camera angles (28mm wide=50861B, 55mm low-angle hero=68839B) on synthetic 3D scene."
+    },
+    {
+      "id": "godot",
+      "upstream_url": "https://github.com/godotengine/godot",
+      "version": "4.8.stable.official.6b1d9928d",
+      "license": "MIT",
+      "purpose": "Real-time 3D game engine camera rigs, gameplay capture and genuine 3D game cinematics",
+      "resource_requirements": "Reused existing Windows binary; headless startup <80 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Reused Godot 4.8.stable.official.6b1d9928d headless CLI startup verified on Windows (exit 0)."
+    },
+    {
+      "id": "pillow",
+      "upstream_url": "https://github.com/python-pillow/Pillow",
+      "version": "13.0.0",
+      "license": "MIT-CMU",
+      "purpose": "Image compositing, title cards, storyboard frames and HUD overlays",
+      "resource_requirements": "Python 3.12 venv; low RAM (<40 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Rendered 128x72 RGB PNG (242 bytes)."
+    },
+    {
+      "id": "soundfile",
+      "upstream_url": "https://github.com/bastibe/python-soundfile",
+      "version": "0.14.0",
+      "license": "BSD-3-Clause",
+      "purpose": "Lossless WAV/FLAC/OGG audio I/O via libsndfile",
+      "resource_requirements": "Python 3.12 venv; <25 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Wrote 1.0s 44.1kHz WAV (88244 bytes)."
+    },
+    {
+      "id": "pedalboard",
+      "upstream_url": "https://github.com/spotify/pedalboard",
+      "version": "0.9.26",
+      "license": "GPL-3.0-only",
+      "purpose": "Studio-grade audio DSP mastering chain (compressor, limiter, EQ, reverb)",
+      "resource_requirements": "Python 3.12 venv; low RAM (<60 MB), CPU",
+      "installation_status": "installed_verified",
+      "test_evidence": "Processed 1.0s audio buffer through Limiter DSP (out shape=(1, 44100))."
+    },
+    {
+      "id": "pyloudnorm",
+      "upstream_url": "https://github.com/csteinmetz1/pyloudnorm",
+      "version": "0.2.0",
+      "license": "MIT",
+      "purpose": "ITU-R BS.1770-4 / EBU R128 broadcast loudness metering and normalization",
+      "resource_requirements": "Python 3.12 venv; <20 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Measured integrated loudness=-17.94 LUFS on 1.0s synthetic reference."
+    },
+    {
+      "id": "librosa",
+      "upstream_url": "https://github.com/librosa/librosa",
+      "version": "0.11.0",
+      "license": "ISC",
+      "purpose": "Beat tracking, onset detection and spectral audio analysis for trailer cut sync",
+      "resource_requirements": "Python 3.12 venv; moderate RAM (~120 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Computed RMS energy curve (87 analysis frames)."
+    },
+    {
+      "id": "trimesh",
+      "upstream_url": "https://github.com/mikedh/trimesh",
+      "version": "5.2.6",
+      "license": "MIT",
+      "purpose": "Lightweight 3D mesh inspection and bounding transforms (GLB/OBJ/STL)",
+      "resource_requirements": "Python 3.12 venv; <40 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Constructed 3D box mesh (8 vertices, 12 faces)."
+    },
+    {
+      "id": "python-lottie",
+      "upstream_url": "https://gitlab.com/mattbas/python-lottie",
+      "version": "0.7.2",
+      "license": "MIT",
+      "purpose": "Vector Lottie motion graphics JSON creation for HUD and trailer overlays",
+      "resource_requirements": "Python 3.12 venv; <25 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Built Lottie Animation object (out_point=48)."
+    },
+    {
+      "id": "edge-tts",
+      "upstream_url": "https://github.com/rany2/edge-tts",
+      "version": "7.4.3",
+      "license": "LGPL-3.0-only",
+      "purpose": "Zero-cost cloud neural TTS narration with word timestamps (online optional)",
+      "resource_requirements": "Python 3.12 venv; remote TTS, <20 MB local RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Verified edge_tts.Communicate API available; offline fallback handled by pyttsx3."
+    },
+    {
+      "id": "pyttsx3",
+      "upstream_url": "https://github.com/nateshmbhat/pyttsx3",
+      "version": "2.99",
+      "license": "MPL-2.0",
+      "purpose": "100% offline Windows SAPI5 text-to-speech fallback",
+      "resource_requirements": "Python 3.12 venv; native Windows SAPI5, <30 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Verified pyttsx3 2.99 SAPI5 driver available on Windows."
+    },
+    {
+      "id": "gradio-client",
+      "upstream_url": "https://github.com/gradio-app/gradio",
+      "version": "2.7.2",
+      "license": "Apache-2.0",
+      "purpose": "Remote RPC client for eligible zero-GPU/cloud video & image generation Spaces",
+      "resource_requirements": "Python 3.12 venv; remote compute, <30 MB local RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Verified gradio_client.Client RPC interface ready for opt-in remote Spaces."
+    },
+    {
+      "id": "pytweening",
+      "upstream_url": "https://github.com/asweigart/pytweening",
+      "version": "1.2.0",
+      "license": "BSD-3-Clause",
+      "purpose": "Keyframe easing curves for camera motion, transitions and kinetic titles",
+      "resource_requirements": "Python 3.12 venv; <10 MB RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Computed easeInOutCubic(0.5)=0.500."
+    },
+    {
+      "id": "shotcut",
+      "upstream_url": "https://github.com/mltframework/shotcut",
+      "version": "not_installed",
+      "license": "GPL-3.0-or-later",
+      "purpose": "Desktop NLE video editor (MLT framework)",
+      "resource_requirements": "~500 MB+ disk; deferred to preserve <5 GB free disk while FFmpeg+OTIO cover automated editing",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Not installed on desktop; deferred due to disk budget (~4.88 GB free) and non-duplication with FFmpeg/OpenTimelineIO."
+    },
+    {
+      "id": "subtitleedit",
+      "upstream_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "version": "not_installed",
+      "license": "GPL-3.0-only",
+      "purpose": "Windows desktop subtitle editor",
+      "resource_requirements": ".NET desktop package; deferred since pysubs2 covers automated SRT/ASS conversion",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Not installed on desktop; pysubs2 verified for automated SRT/ASS pipeline without extra disk footprint."
+    },
+    {
+      "id": "vapoursynth",
+      "upstream_url": "https://github.com/vapoursynth/vapoursynth",
+      "version": "not_installed",
+      "license": "LGPL-2.1-or-later",
+      "purpose": "Advanced scriptable video restoration/filtering framework",
+      "resource_requirements": "Separate Windows runtime + native plugin stack; deferred until restoration plugins are needed",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Not installed; FFmpeg hqdn3d/unsharp/deshake and OpenCV already verified for current hardware profile."
+    },
+    {
+      "id": "gyroflow",
+      "upstream_url": "https://github.com/gyroflow/gyroflow",
+      "version": "not_installed",
+      "license": "GPL-3.0-or-later",
+      "purpose": "Gyroscope metadata video stabilization",
+      "resource_requirements": "Requires gyro-equipped camera footage; not applicable to game renders without IMU telemetry",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Not installed; deferred because game trailers/renders lack IMU gyro logs (FFmpeg deshake used for 2D)."
+    },
+    {
+      "id": "obs-studio",
+      "upstream_url": "https://github.com/obsproject/obs-studio",
+      "version": "not_installed",
+      "license": "GPL-2.0-or-later",
+      "purpose": "Gameplay capture and screen recording",
+      "resource_requirements": "~400 MB+ install + live encoding RAM; deferred while C: free disk is <5 GB",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Not installed; Godot/Blender headless frame rendering and local MP4 import cover capture without extra overhead."
+    },
+    {
+      "id": "faster-whisper",
+      "upstream_url": "https://github.com/SYSTRAN/faster-whisper",
+      "version": "not_installed",
+      "license": "MIT",
+      "purpose": "CTranslate2 speech-to-subtitle transcription",
+      "resource_requirements": "CPU/RAM heavy with model weights (75 MB-1.5 GB per model); deferred to avoid downloading weights under <5 GB disk / ~1 GB free RAM",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Not installed; deferred under current hardware budget until user opts into small/tiny model download."
+    },
+    {
+      "id": "real-esrgan",
+      "upstream_url": "https://github.com/xinntao/Real-ESRGAN",
+      "version": "not_installed",
+      "license": "BSD-3-Clause",
+      "purpose": "AI visual upscaling and restoration",
+      "resource_requirements": "Requires CUDA GPU or remote compute (PyTorch + weights >2 GB); incompatible with local Ryzen 5 3400G / 6 GB usable RAM",
+      "installation_status": "remote_or_gpu_required",
+      "test_evidence": "Not installed locally; flagged for remote/free-cloud execution only."
+    },
+    {
+      "id": "rife",
+      "upstream_url": "https://github.com/hzwer/ECCV2022-RIFE",
+      "version": "not_installed",
+      "license": "MIT",
+      "purpose": "AI optical-flow frame interpolation",
+      "resource_requirements": "Requires dedicated GPU or remote compute; incompatible with local 6 GB usable RAM iGPU budget",
+      "installation_status": "remote_or_gpu_required",
+      "test_evidence": "Not installed locally; flagged for remote/cloud or compatible GPU only."
+    },
+    {
+      "id": "depth-anything-v2",
+      "upstream_url": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "version": "not_installed",
+      "license": "Apache-2.0 (small/base/large code; check giant CC-BY-NC-4.0 weights)",
+      "purpose": "Monocular depth estimation for 2.5D parallax",
+      "resource_requirements": "PyTorch + checkpoint weights; deferred for remote compute and weight-license verification",
+      "installation_status": "remote_or_gpu_required",
+      "test_evidence": "Not installed locally; license split noted (small/base/large Apache-2.0 vs giant non-commercial); deferred to remote GPU."
+    },
+    {
+      "id": "liveportrait",
+      "upstream_url": "https://github.com/KwaiVGI/LivePortrait",
+      "version": "not_installed",
+      "license": "MIT (code; verify model weight redistribution terms)",
+      "purpose": "Portrait/face animation driving",
+      "resource_requirements": "Dedicated GPU + multi-GB weights; incompatible with local 8 GB iGPU PC",
+      "installation_status": "remote_or_gpu_required",
+      "test_evidence": "Not installed locally; flagged for remote compute only."
+    },
+    {
+      "id": "postiz-app",
+      "upstream_url": "https://github.com/gitroomhq/postiz-app",
+      "version": "not_installed",
+      "license": "AGPL-3.0-only",
+      "purpose": "Full self-hosted social publishing stack (Docker/Postgres/Redis)",
+      "resource_requirements": "Heavy multi-container stack unsuitable for 8 GB RAM desktop; replaced by lightweight native official-API adapters in AM-SOCIAL-001",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Audited upstream; AGPL-3.0 + Docker/Redis/Postgres stack too heavy for local PC. Native lightweight adapters planned for AM-SOCIAL-001."
+    }
+  ],
   "counting_rule": "Count an entry only after a compatible version is installed, license reviewed and its integration smoke-tested; duplicate capabilities alone do not satisfy the target.",
-  "required_fields": ["id", "upstream_url", "version", "license", "purpose", "resource_requirements", "installation_status", "test_evidence"]
+  "required_fields": [
+    "id",
+    "upstream_url",
+    "version",
+    "license",
+    "purpose",
+    "resource_requirements",
+    "installation_status",
+    "test_evidence"
+  ],
+  "verified_count": 22,
+  "deferred_or_remote_count": 11,
+  "desktop_measurement": {
+    "os": "Windows 10.0.19045 x64",
+    "python_isolated_venv": "3.12.16",
+    "free_ram_mb": 906.2,
+    "usable_ram_gb": 5.95,
+    "free_disk_gb": 3.26,
+    "otio_ocio_install_delta_mb": 14.8
+  }
 }
