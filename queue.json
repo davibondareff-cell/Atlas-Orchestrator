@@ -22,6 +22,17 @@
       "evidence": "Windows 10.0.19045 x64 desktop verified. Commands: py -m unittest discover -s tests -v (8 passed in 0.010s, Python 3.14.7) and py -m atlas_orchestrator validate (Queue valid). Claim and completion published to origin/main via --publish. Environment: AMD Ryzen 5 3400G, 5.95 GB usable RAM (~0.94 GB free), ~5.18 GB free disk on system drive; Python 3.14.7, uv 0.13.15 (Python 3.12.16 available), Node v27.0.0-alpha, npm 12.1.0 (npm.cmd required under PowerShell policy), Git 2.56.1, FFmpeg/FFprobe/FFplay 9.0.2-essentials. PromptAtlas located locally outside this repo (read-only audit, zero modifications): source archive plus unpacked copies (v0.1.0, Next.js 14.2.4, React 18.3.1, Firebase 11.9.1, Genkit 1.28.0, Tailwind/Radix, Zod); App Router pages (/, /login, /signup, /profile, /prompts/new, /prompts/[id], /users/[id]) and Server Actions (createPromptAction, upvotePromptAction) with no /api routes and no configured Git remote; core Prompt schema in src/lib/types.ts (id, title, description, aiPlatform, category, tags, language, promptText, exampleOutput, votes, authorId, authorUsername, createdAt, imageUrl?, isPro?) with Video/Image/Audio Generation categories in src/lib/constants.ts. Next ready task: AM-001 (assigned to gpt)."
     },
     {
+      "id": "AO-AUTO-002",
+      "role": "antigravity",
+      "title": "Verify and activate account-authenticated relay on Windows",
+      "state": "pending",
+      "depends_on": [
+        "AO-AUTO-001",
+        "AO-002"
+      ],
+      "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers."
+    },
+    {
       "id": "AM-001",
       "role": "gpt",
       "title": "Define Atlas Motion architecture and PromptAtlas integration",
@@ -194,24 +205,12 @@
       "id": "AO-AUTO-001",
       "role": "gpt",
       "title": "Implement account-authenticated automatic agent relays",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AO-001"
       ],
       "acceptance": "Local dispatcher with approved task scope, account session checks, lease publication, bounded runtime, private logs and automated handoff tests; no API-key fallback.",
-      "lease": "auto-1798342355653",
-      "lease_until": "2026-12-27T04:32:35.653Z"
-    },
-    {
-      "id": "AO-AUTO-002",
-      "role": "antigravity",
-      "title": "Verify and activate account-authenticated relay on Windows",
-      "state": "pending",
-      "depends_on": [
-        "AO-AUTO-001",
-        "AO-002"
-      ],
-      "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers."
+      "evidence": "atlas_orchestrator/relay.py, relay.example.json, tests/test_relay.py, docs/automatic-relay.md published. 12 tests passed including real temporary Git remote claim/publish/relay with simulated agents, changed-scope rejection, no API-key env fallback, result validation, cooldown/retry. Cloud Codex login status reports ChatGPT; actual Windows CLI/account billing verification and scheduler activation pending AO-AUTO-002."
     }
   ],
   "events": [
@@ -424,6 +423,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:35:41.556Z",
+      "task": "AO-AUTO-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "atlas_orchestrator/relay.py, relay.example.json, tests/test_relay.py, docs/automatic-relay.md published. 12 tests passed including real temporary Git remote claim/publish/relay with simulated agents, changed-scope rejection, no API-key env fallback, result validation, cooldown/retry. Cloud Codex login status reports ChatGPT; actual Windows CLI/account billing verification and scheduler activation pending AO-AUTO-002."
     }
   ]
 }
