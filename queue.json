@@ -291,15 +291,14 @@
     {
       "id": "AM-BENCH-002",
       "role": "antigravity",
-      "state": "running",
+      "state": "done",
       "title": "Run matched video model benchmarks using authorized no-extra-cost access",
       "depends_on": [
         "AM-BENCH-001",
         "AM-GEN-001"
       ],
       "acceptance": "Read docs/model-benchmark.md. Validate authorized free access, licenses and compute, run identical original test cases on eligible engines, collect actual outputs/metadata privately and honest blocked statuses. Use same references for each matched case and independent human rubric. No automatic paid service use, no claims of parity without comparable results.",
-      "lease": "e87dea60a30d494d97f6ff3f64fd75e7",
-      "lease_until": "2026-12-27T05:05:45+00:00"
+      "evidence": "Completed AM-BENCH-002 on Windows 10.0.19045 x64 following docs/model-benchmark.md and docs/model-benchmark.json (6 original matched cases: identity, physics, camera, combat, anime, continuity; target 5.0s, 16:9, silent, USD 0.00). Verified GPT suite first: py -m unittest discover -s integrations -p test_model_benchmark.py -v -> 3 passed in 0.004s. Executed matched benchmark runner privately outside public Git: rendered 8 local control MP4s across all 6 cases (local_procedural_cinema 640x360, local_blender_3d Blender 5.3.0 320x180 for physics/camera, and local_image_motion 640x360 using matched original reference plates ref_identity_v1/ref_combat_v1/ref_anime_v1/ref_continuity_v1), all validated by integrations/model_benchmark.py (polish.inspect: 5.00s in tolerance, silent, cost=0.0). Recorded 12 honest unavailable records for open GPU models (Wan 2.2, LTX-2: incompatible with Ryzen 5 3400G / 5.95 GB usable RAM / Vega 11 iGPU without CUDA / ~2.89 GB free disk, no authorized free remote GPU quota) and 18 honest blocked records for paid/proprietary frontier models (Sora, Runway Gen-4, Meta Movie Gen: blocked under USD 0.00 policy). Human blinded rubric ratings left unscored for independent human review; local procedural/Blender controls are control baselines only and NOT claimed as parity with frontier generative diffusion models. Private media and benchmark logs retained outside public Git."
     }
   ],
   "events": [
@@ -645,6 +644,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T04:07:30+00:00",
+      "task": "AM-BENCH-002",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-BENCH-002 on Windows 10.0.19045 x64 following docs/model-benchmark.md and docs/model-benchmark.json (6 original matched cases: identity, physics, camera, combat, anime, continuity; target 5.0s, 16:9, silent, USD 0.00). Verified GPT suite first: py -m unittest discover -s integrations -p test_model_benchmark.py -v -> 3 passed in 0.004s. Executed matched benchmark runner privately outside public Git: rendered 8 local control MP4s across all 6 cases (local_procedural_cinema 640x360, local_blender_3d Blender 5.3.0 320x180 for physics/camera, and local_image_motion 640x360 using matched original reference plates ref_identity_v1/ref_combat_v1/ref_anime_v1/ref_continuity_v1), all validated by integrations/model_benchmark.py (polish.inspect: 5.00s in tolerance, silent, cost=0.0). Recorded 12 honest unavailable records for open GPU models (Wan 2.2, LTX-2: incompatible with Ryzen 5 3400G / 5.95 GB usable RAM / Vega 11 iGPU without CUDA / ~2.89 GB free disk, no authorized free remote GPU quota) and 18 honest blocked records for paid/proprietary frontier models (Sora, Runway Gen-4, Meta Movie Gen: blocked under USD 0.00 policy). Human blinded rubric ratings left unscored for independent human review; local procedural/Blender controls are control baselines only and NOT claimed as parity with frontier generative diffusion models. Private media and benchmark logs retained outside public Git."
     }
   ]
 }
