@@ -290,7 +290,7 @@
       "purpose": "AI visual upscaling and restoration",
       "resource_requirements": "Requires CUDA GPU or remote compute (PyTorch + weights >2 GB); incompatible with local Ryzen 5 3400G / 6 GB usable RAM",
       "installation_status": "remote_or_gpu_required",
-      "test_evidence": "Not installed locally; flagged for remote/free-cloud execution only."
+      "test_evidence": "Not installed locally; flagged for remote/free-cloud execution only. Portable NCNN-Vulkan variant (xinntao/Real-ESRGAN-ncnn-vulkan) evaluated: vulkaninfo present on Vega 11, deferred to avoid neural weight downloads under ~4.3 GB free disk."
     },
     {
       "id": "rife",
@@ -300,7 +300,7 @@
       "purpose": "AI optical-flow frame interpolation",
       "resource_requirements": "Requires dedicated GPU or remote compute; incompatible with local 6 GB usable RAM iGPU budget",
       "installation_status": "remote_or_gpu_required",
-      "test_evidence": "Not installed locally; flagged for remote/cloud or compatible GPU only."
+      "test_evidence": "Not installed locally; flagged for remote/cloud or compatible GPU only. Portable NCNN-Vulkan variant (nihui/rife-ncnn-vulkan) evaluated: vulkaninfo present on Vega 11, deferred pending user weight opt-in; FFmpeg minterpolate verified for local opt-in FPS."
     },
     {
       "id": "depth-anything-v2",
@@ -331,6 +331,76 @@
       "resource_requirements": "Heavy multi-container stack unsuitable for 8 GB RAM desktop; replaced by lightweight native official-API adapters in AM-SOCIAL-001",
       "installation_status": "evaluated_deferred",
       "test_evidence": "Audited upstream; AGPL-3.0 + Docker/Redis/Postgres stack too heavy for local PC. Native lightweight adapters planned for AM-SOCIAL-001."
+    },
+    {
+      "id": "ffmpeg-quality-metrics",
+      "upstream_url": "https://github.com/slhck/ffmpeg-quality-metrics",
+      "version": "3.15.2",
+      "license": "MIT",
+      "purpose": "Automated aligned video quality comparison (SSIM, PSNR, VMAF) via FFmpeg",
+      "resource_requirements": "Python 3.12 venv; <1 MB package, low CPU/RAM (~80 MB)",
+      "installation_status": "installed_verified",
+      "test_evidence": "Installed 3.15.2 (MIT); smoke-tested aligned CRF18 vs CRF28 H264 MP4 (24 frames: vmaf_mean=91.40, ssim_mean=0.9659) and verified in pytest tests/test_final_polish.py."
+    },
+    {
+      "id": "vmaf",
+      "upstream_url": "https://github.com/Netflix/vmaf",
+      "version": "builtin-ffmpeg-9.0.2",
+      "license": "BSD-2-Clause-Patent",
+      "purpose": "Perceptual reference encode comparison (libvmaf) for Final Polish QC",
+      "resource_requirements": "Reused built-in libvmaf compiled in FFmpeg 9.0.2; 0 extra disk, low RAM",
+      "installation_status": "installed_verified",
+      "test_evidence": "Verified libvmaf filter compiled in FFmpeg 9.0.2; smoke-tested via ffmpeg-quality-metrics on aligned H264 encodes (24 frames, vmaf_mean=91.40)."
+    },
+    {
+      "id": "waifu2x-ncnn-vulkan",
+      "upstream_url": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+      "version": "not_installed",
+      "license": "MIT",
+      "purpose": "Portable Vulkan anime frame cleanup/upscaling candidate",
+      "resource_requirements": "Vulkan GPU (vulkaninfo detected on Vega 11) + neural model weights; deferred under ~4.3 GB free disk",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Audited upstream (MIT); Vulkan runtime detected on desktop, deferred to avoid model weight downloads while FFmpeg deband/deflicker/Lanczos cover SDR cleanup."
+    },
+    {
+      "id": "qctools",
+      "upstream_url": "https://github.com/bavc/qctools",
+      "version": "not_installed",
+      "license": "GPL-3.0-or-later",
+      "purpose": "Desktop visual QC signal analysis workstation",
+      "resource_requirements": "Heavy Qt desktop binary; deferred since FFmpeg blackdetect/freezedetect/silencedetect/SSIM/PSNR/VMAF cover automated QC",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Audited upstream (GPL-3.0); not installed to preserve <5 GB free disk and avoid duplicating automated FFmpeg QC."
+    },
+    {
+      "id": "libplacebo",
+      "upstream_url": "https://github.com/haasn/libplacebo",
+      "version": "not_in_ffmpeg_essentials",
+      "license": "LGPL-2.1-or-later",
+      "purpose": "GPU shader-based video processing and HDR/SDR tone mapping",
+      "resource_requirements": "Requires FFmpeg full build or native C++ build; absent from current FFmpeg 9.0.2-essentials",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Checked ffmpeg -filters: libplacebo=False in installed essentials build; deferred to avoid replacing FFmpeg or building C++ toolchains."
+    },
+    {
+      "id": "basicsr",
+      "upstream_url": "https://github.com/XPixelGroup/BasicSR",
+      "version": "not_installed",
+      "license": "Apache-2.0",
+      "purpose": "PyTorch image/video super-resolution and restoration research framework",
+      "resource_requirements": "Heavy PyTorch + CUDA GPU stack (>3 GB); incompatible with local Ryzen 5 3400G / ~4.3 GB free disk",
+      "installation_status": "remote_or_gpu_required",
+      "test_evidence": "Audited upstream (Apache-2.0); flagged for remote GPU execution only."
+    },
+    {
+      "id": "openimageio",
+      "upstream_url": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
+      "version": "not_installed",
+      "license": "Apache-2.0",
+      "purpose": "High-bit-depth EXR/image metadata and color pipeline conversions",
+      "resource_requirements": "Heavy native C++ dependency stack; deferred while Pillow + tifffile + OpenColorIO cover current SDR workflows",
+      "installation_status": "evaluated_deferred",
+      "test_evidence": "Audited upstream (Apache-2.0); deferred to avoid heavy native builds under limited disk space."
     }
   ],
   "counting_rule": "Count an entry only after a compatible version is installed, license reviewed and its integration smoke-tested; duplicate capabilities alone do not satisfy the target.",
@@ -344,14 +414,14 @@
     "installation_status",
     "test_evidence"
   ],
-  "verified_count": 22,
-  "deferred_or_remote_count": 11,
+  "verified_count": 24,
+  "deferred_or_remote_count": 16,
   "desktop_measurement": {
     "os": "Windows 10.0.19045 x64",
     "python_isolated_venv": "3.12.16",
     "free_ram_mb": 906.2,
     "usable_ram_gb": 5.95,
-    "free_disk_gb": 3.26,
+    "free_disk_gb": 4.01,
     "otio_ocio_install_delta_mb": 14.8
   }
 }
