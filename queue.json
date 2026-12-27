@@ -199,7 +199,9 @@
         "AM-REF-001"
       ],
       "acceptance": "Read docs/reference-learning.md. Integrate official accessible links and permitted video analysis, the creative skills catalog, local searchable structured reference cards and original template workflows. Verify real available multimodal access within resource/cost constraints. No unauthorized media downloads or secret data in the public repo. User corrections improve future output; do not claim model weight training or perfect understanding. Reuse integrations/references.py and docs/reference-cli.md; verify the local UI and real semantic analysis separately.",
-      "state": "pending"
+      "state": "running",
+      "lease": "d8daea1c14364e1983303c1544145ca4",
+      "lease_until": "2026-12-27T04:39:12+00:00"
     },
     {
       "id": "AO-AUTO-001",
@@ -474,6 +476,13 @@
       "role": "antigravity",
       "action": "submitted",
       "detail": "Final Polish finishing and quality control"
+    },
+    {
+      "time": "2026-12-27T03:39:12+00:00",
+      "task": "AM-REF-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
