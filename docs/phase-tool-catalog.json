@@ -1,0 +1,1008 @@
+{
+  "target_verified": 100,
+  "candidate_count": 108,
+  "counting_rule": "Only compatible independently integrated and smoke-tested tools count. Do not count dependencies, duplicate variants or candidate entries. Upstream URLs and licenses must be individually validated before install. Reuse verified installations from TOOL_REGISTRY.json.",
+  "tools": [
+    {
+      "id": 1,
+      "category": "Montaje",
+      "name": "FFmpeg",
+      "upstream": "https://github.com/FFmpeg/FFmpeg",
+      "resource_tier": "light",
+      "purpose": "cortes, zoom, mezcla, exportación",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "ffmpeg",
+      "local_test": "Linux smoke-tested; not evidence of a new Windows installation."
+    },
+    {
+      "id": 2,
+      "category": "Montaje",
+      "name": "PyAV",
+      "upstream": "https://github.com/PyAV-Org/PyAV",
+      "resource_tier": "light",
+      "purpose": "lectura y escritura precisa de frames",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pyav"
+    },
+    {
+      "id": 3,
+      "category": "Montaje",
+      "name": "MoviePy",
+      "upstream": "https://github.com/Zulko/moviepy",
+      "resource_tier": "light",
+      "purpose": "montaje programático",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "moviepy"
+    },
+    {
+      "id": 4,
+      "category": "Montaje",
+      "name": "OpenTimelineIO",
+      "upstream": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "resource_tier": "light",
+      "purpose": "intercambio de timeline y continuidad",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "opentimelineio"
+    },
+    {
+      "id": 5,
+      "category": "Montaje",
+      "name": "libopenshot",
+      "upstream": "https://github.com/OpenShot/libopenshot",
+      "resource_tier": "medium",
+      "purpose": "edición y efectos por fotograma",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 6,
+      "category": "Montaje",
+      "name": "MLT",
+      "upstream": "https://github.com/mltframework/mlt",
+      "resource_tier": "medium",
+      "purpose": "motor de montaje y transiciones",
+      "status": "candidate_pending_audit",
+      "local_test": "Linux smoke-tested; not evidence of a new Windows installation."
+    },
+    {
+      "id": 7,
+      "category": "Montaje",
+      "name": "Kdenlive",
+      "upstream": "https://github.com/KDE/kdenlive",
+      "resource_tier": "medium",
+      "purpose": "editor y verificación de proyectos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 8,
+      "category": "Montaje",
+      "name": "Shotcut",
+      "upstream": "https://github.com/mltframework/shotcut",
+      "resource_tier": "medium",
+      "purpose": "edición y revisión",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 9,
+      "category": "Montaje",
+      "name": "LosslessCut",
+      "upstream": "https://github.com/mifi/lossless-cut",
+      "resource_tier": "medium",
+      "purpose": "cortes rápidos sin recodificar cuando sea posible",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 10,
+      "category": "Montaje",
+      "name": "auto-editor",
+      "upstream": "https://github.com/WyattBlue/auto-editor",
+      "resource_tier": "light",
+      "purpose": "cortes asistidos por actividad",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 11,
+      "category": "Montaje",
+      "name": "Olive",
+      "upstream": "https://github.com/olive-editor/olive",
+      "resource_tier": "medium",
+      "purpose": "montaje nodal experimental, evaluar estabilidad",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 12,
+      "category": "Montaje",
+      "name": "HandBrake",
+      "upstream": "https://github.com/HandBrake/HandBrake",
+      "resource_tier": "medium",
+      "purpose": "compresión y transcodificación de entrega",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 13,
+      "category": "Montaje",
+      "name": "mpv",
+      "upstream": "https://github.com/mpv-player/mpv",
+      "resource_tier": "light",
+      "purpose": "previsualización y revisión de reproducción",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 14,
+      "category": "Montaje",
+      "name": "OBS Studio",
+      "upstream": "https://github.com/obsproject/obs-studio",
+      "resource_tier": "medium",
+      "purpose": "captura de gameplay",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 15,
+      "category": "Montaje",
+      "name": "Remotion",
+      "upstream": "https://github.com/remotion-dev/remotion",
+      "resource_tier": "medium",
+      "purpose": "gráficos temporizados y composición; revisar licencia comercial",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 16,
+      "category": "Color y composición",
+      "name": "OpenColorIO",
+      "upstream": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+      "resource_tier": "light",
+      "purpose": "gestión coherente de color",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "opencolorio"
+    },
+    {
+      "id": 17,
+      "category": "Color y composición",
+      "name": "OpenImageIO",
+      "upstream": "https://github.com/AcademySoftwareFoundation/OpenImageIO",
+      "resource_tier": "medium",
+      "purpose": "conversiones y metadatos de imágenes/EXR",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 18,
+      "category": "Color y composición",
+      "name": "ImageMagick",
+      "upstream": "https://github.com/ImageMagick/ImageMagick",
+      "resource_tier": "light",
+      "purpose": "manipulación de fotogramas y placas",
+      "status": "candidate_pending_audit",
+      "local_test": "Linux smoke-tested; not evidence of a new Windows installation."
+    },
+    {
+      "id": 19,
+      "category": "Color y composición",
+      "name": "Pillow",
+      "upstream": "https://github.com/python-pillow/Pillow",
+      "resource_tier": "light",
+      "purpose": "imágenes, composición y gráficos",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pillow"
+    },
+    {
+      "id": 20,
+      "category": "Color y composición",
+      "name": "libvips",
+      "upstream": "https://github.com/libvips/libvips",
+      "resource_tier": "light",
+      "purpose": "procesamiento eficiente de imágenes grandes",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 21,
+      "category": "Color y composición",
+      "name": "libplacebo",
+      "upstream": "https://github.com/haasn/libplacebo",
+      "resource_tier": "medium",
+      "purpose": "render y gestión de color GPU",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 22,
+      "category": "Color y composición",
+      "name": "VapourSynth",
+      "upstream": "https://github.com/vapoursynth/vapoursynth",
+      "resource_tier": "medium",
+      "purpose": "procesamiento de video por nodos y filtros",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 23,
+      "category": "Color y composición",
+      "name": "Natron",
+      "upstream": "https://github.com/NatronGitHub/Natron",
+      "resource_tier": "medium",
+      "purpose": "composición nodal y keying",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 24,
+      "category": "Color y composición",
+      "name": "OpenFX Misc",
+      "upstream": "https://github.com/NatronGitHub/openfx-misc",
+      "resource_tier": "medium",
+      "purpose": "efectos compositivos independientes, probar hosts",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 25,
+      "category": "Color y composición",
+      "name": "OpenFX IO",
+      "upstream": "https://github.com/NatronGitHub/openfx-io",
+      "resource_tier": "medium",
+      "purpose": "importación/exportación de secuencias, solo contar si aporta flujo propio",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 26,
+      "category": "Color y composición",
+      "name": "OpenEXR",
+      "upstream": "https://github.com/AcademySoftwareFoundation/openexr",
+      "resource_tier": "medium",
+      "purpose": "archivos de alto rango dinámico y placas",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 27,
+      "category": "Color y composición",
+      "name": "Colour Science",
+      "upstream": "https://github.com/colour-science/colour",
+      "resource_tier": "light",
+      "purpose": "transformaciones y análisis de color",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 28,
+      "category": "Color y composición",
+      "name": "G'MIC",
+      "upstream": "https://github.com/GreycLab/gmic",
+      "resource_tier": "medium",
+      "purpose": "filtros y efectos de imagen",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 29,
+      "category": "Color y composición",
+      "name": "CairoSVG",
+      "upstream": "https://github.com/Kozea/CairoSVG",
+      "resource_tier": "light",
+      "purpose": "generación de gráficos propios para composición",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 30,
+      "category": "Color y composición",
+      "name": "Manim",
+      "upstream": "https://github.com/ManimCommunity/manim",
+      "resource_tier": "medium",
+      "purpose": "títulos y gráficos animados originales",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 31,
+      "category": "3D y fondos",
+      "name": "Blender",
+      "upstream": "https://github.com/blender/blender",
+      "resource_tier": "medium",
+      "purpose": "escenas, cámaras, render de fondos y composición",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "blender",
+      "local_test": "Linux smoke-tested; not evidence of a new Windows installation."
+    },
+    {
+      "id": 32,
+      "category": "3D y fondos",
+      "name": "Godot",
+      "upstream": "https://github.com/godotengine/godot",
+      "resource_tier": "medium",
+      "purpose": "cámaras y captura en escenarios de videojuegos",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "godot"
+    },
+    {
+      "id": 33,
+      "category": "3D y fondos",
+      "name": "trimesh",
+      "upstream": "https://github.com/mikedh/trimesh",
+      "resource_tier": "light",
+      "purpose": "inspección de geometría y transformación de mallas",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "trimesh"
+    },
+    {
+      "id": 34,
+      "category": "3D y fondos",
+      "name": "Assimp",
+      "upstream": "https://github.com/assimp/assimp",
+      "resource_tier": "medium",
+      "purpose": "intercambio de modelos 3D",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 35,
+      "category": "3D y fondos",
+      "name": "glTF Validator",
+      "upstream": "https://github.com/KhronosGroup/glTF-Validator",
+      "resource_tier": "light",
+      "purpose": "validación de modelos de escena",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 36,
+      "category": "3D y fondos",
+      "name": "glTF Transform",
+      "upstream": "https://github.com/donmccurdy/glTF-Transform",
+      "resource_tier": "light",
+      "purpose": "optimización de modelos y assets glTF",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 37,
+      "category": "3D y fondos",
+      "name": "meshoptimizer",
+      "upstream": "https://github.com/zeux/meshoptimizer",
+      "resource_tier": "medium",
+      "purpose": "optimización de geometría si tiene flujo independiente",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 38,
+      "category": "3D y fondos",
+      "name": "OpenUSD",
+      "upstream": "https://github.com/PixarAnimationStudios/OpenUSD",
+      "resource_tier": "heavy",
+      "purpose": "intercambio de escenas y composición",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 39,
+      "category": "3D y fondos",
+      "name": "MaterialX",
+      "upstream": "https://github.com/AcademySoftwareFoundation/MaterialX",
+      "resource_tier": "medium",
+      "purpose": "materiales consistentes entre renders",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 40,
+      "category": "3D y fondos",
+      "name": "BlenderProc",
+      "upstream": "https://github.com/DLR-RM/BlenderProc",
+      "resource_tier": "heavy",
+      "purpose": "render de escenas y cámaras por lotes",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 41,
+      "category": "3D y fondos",
+      "name": "pyrender",
+      "upstream": "https://github.com/mmatl/pyrender",
+      "resource_tier": "medium",
+      "purpose": "previsualización de geometría",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 42,
+      "category": "3D y fondos",
+      "name": "Open3D",
+      "upstream": "https://github.com/isl-org/Open3D",
+      "resource_tier": "heavy",
+      "purpose": "procesamiento de geometría y reconstrucción",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 43,
+      "category": "3D y fondos",
+      "name": "pygfx",
+      "upstream": "https://github.com/pygfx/pygfx",
+      "resource_tier": "medium",
+      "purpose": "visualización de escenas 3D",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 44,
+      "category": "3D y fondos",
+      "name": "Filament",
+      "upstream": "https://github.com/google/filament",
+      "resource_tier": "heavy",
+      "purpose": "render PBR y vistas previas",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 45,
+      "category": "3D y fondos",
+      "name": "Sverchok",
+      "upstream": "https://github.com/nortikin/sverchok",
+      "resource_tier": "medium",
+      "purpose": "generación procedural de sets en Blender",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 46,
+      "category": "Cámara y análisis",
+      "name": "OpenCV",
+      "upstream": "https://github.com/opencv/opencv",
+      "resource_tier": "light",
+      "purpose": "movimiento, composición y análisis de imagen",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "opencv"
+    },
+    {
+      "id": 47,
+      "category": "Cámara y análisis",
+      "name": "PySceneDetect",
+      "upstream": "https://github.com/Breakthrough/PySceneDetect",
+      "resource_tier": "light",
+      "purpose": "detección de cortes para edición",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pyscenedetect"
+    },
+    {
+      "id": 48,
+      "category": "Cámara y análisis",
+      "name": "Gyroflow",
+      "upstream": "https://github.com/gyroflow/gyroflow",
+      "resource_tier": "medium",
+      "purpose": "estabilización para fuentes compatibles",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 49,
+      "category": "Cámara y análisis",
+      "name": "vidstab",
+      "upstream": "https://github.com/georgmartius/vid.stab",
+      "resource_tier": "light",
+      "purpose": "estabilización por transformaciones",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 50,
+      "category": "Cámara y análisis",
+      "name": "openMVG",
+      "upstream": "https://github.com/openMVG/openMVG",
+      "resource_tier": "heavy",
+      "purpose": "reconstrucción de cámaras multivista",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 51,
+      "category": "Cámara y análisis",
+      "name": "COLMAP",
+      "upstream": "https://github.com/colmap/colmap",
+      "resource_tier": "heavy",
+      "purpose": "reconstrucción de cámaras y escenas",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 52,
+      "category": "Cámara y análisis",
+      "name": "AliceVision",
+      "upstream": "https://github.com/alicevision/AliceVision",
+      "resource_tier": "heavy",
+      "purpose": "reconstrucción 3D multivista",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 53,
+      "category": "Cámara y análisis",
+      "name": "Depth Anything V2",
+      "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "resource_tier": "heavy",
+      "purpose": "profundidad para composición; licencia de pesos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 54,
+      "category": "Cámara y análisis",
+      "name": "SAM 2",
+      "upstream": "https://github.com/facebookresearch/sam2",
+      "resource_tier": "heavy",
+      "purpose": "segmentación de sujetos entre frames",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 55,
+      "category": "Cámara y análisis",
+      "name": "CoTracker",
+      "upstream": "https://github.com/facebookresearch/co-tracker",
+      "resource_tier": "heavy",
+      "purpose": "seguimiento de puntos a través de planos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 56,
+      "category": "Cámara y análisis",
+      "name": "RAFT",
+      "upstream": "https://github.com/princeton-vl/RAFT",
+      "resource_tier": "heavy",
+      "purpose": "flujo óptico y coherencia temporal",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 57,
+      "category": "Cámara y análisis",
+      "name": "Kornia",
+      "upstream": "https://github.com/kornia/kornia",
+      "resource_tier": "heavy",
+      "purpose": "transformaciones y análisis de visión",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 58,
+      "category": "Cámara y análisis",
+      "name": "MediaPipe",
+      "upstream": "https://github.com/google-ai-edge/mediapipe",
+      "resource_tier": "medium",
+      "purpose": "landmarks y posturas para revisión",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 59,
+      "category": "Cámara y análisis",
+      "name": "Ultralytics",
+      "upstream": "https://github.com/ultralytics/ultralytics",
+      "resource_tier": "heavy",
+      "purpose": "detección y seguimiento; revisar licencia",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 60,
+      "category": "Cámara y análisis",
+      "name": "Detectron2",
+      "upstream": "https://github.com/facebookresearch/detectron2",
+      "resource_tier": "heavy",
+      "purpose": "segmentación y análisis de objetos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 61,
+      "category": "Restauración",
+      "name": "Real-ESRGAN",
+      "upstream": "https://github.com/xinntao/Real-ESRGAN",
+      "resource_tier": "heavy",
+      "purpose": "restauración de imagen; evaluar NCNN como variante",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 62,
+      "category": "Restauración",
+      "name": "RIFE",
+      "upstream": "https://github.com/hzwer/ECCV2022-RIFE",
+      "resource_tier": "heavy",
+      "purpose": "interpolación de frames; evaluar NCNN como variante",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 63,
+      "category": "Restauración",
+      "name": "waifu2x-ncnn-vulkan",
+      "upstream": "https://github.com/nihui/waifu2x-ncnn-vulkan",
+      "resource_tier": "medium",
+      "purpose": "limpieza y escalado de imágenes estilizadas",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 64,
+      "category": "Restauración",
+      "name": "BasicSR",
+      "upstream": "https://github.com/XPixelGroup/BasicSR",
+      "resource_tier": "heavy",
+      "purpose": "flujo de restauración; no contar solo dependencia",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 65,
+      "category": "Restauración",
+      "name": "GFPGAN",
+      "upstream": "https://github.com/TencentARC/GFPGAN",
+      "resource_tier": "heavy",
+      "purpose": "restauración facial, verificar identidad",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 66,
+      "category": "Restauración",
+      "name": "CodeFormer",
+      "upstream": "https://github.com/sczhou/CodeFormer",
+      "resource_tier": "heavy",
+      "purpose": "restauración facial, revisar licencia y coherencia",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 67,
+      "category": "Restauración",
+      "name": "SwinIR",
+      "upstream": "https://github.com/JingyunLiang/SwinIR",
+      "resource_tier": "heavy",
+      "purpose": "superresolución/restauración",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 68,
+      "category": "Restauración",
+      "name": "HAT",
+      "upstream": "https://github.com/XPixelGroup/HAT",
+      "resource_tier": "heavy",
+      "purpose": "superresolución de imágenes",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 69,
+      "category": "Restauración",
+      "name": "Restormer",
+      "upstream": "https://github.com/swz30/Restormer",
+      "resource_tier": "heavy",
+      "purpose": "reducción de ruido y desenfoque",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 70,
+      "category": "Restauración",
+      "name": "VRT",
+      "upstream": "https://github.com/JingyunLiang/VRT",
+      "resource_tier": "heavy",
+      "purpose": "restauración de video",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 71,
+      "category": "Restauración",
+      "name": "RVRT",
+      "upstream": "https://github.com/JingyunLiang/RVRT",
+      "resource_tier": "heavy",
+      "purpose": "restauración temporal de video",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 72,
+      "category": "Restauración",
+      "name": "Anime4K",
+      "upstream": "https://github.com/bloc97/Anime4K",
+      "resource_tier": "medium",
+      "purpose": "escalado y mejora de animación",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 73,
+      "category": "Restauración",
+      "name": "Real-CUGAN",
+      "upstream": "https://github.com/nihui/realcugan-ncnn-vulkan",
+      "resource_tier": "medium",
+      "purpose": "escalado estilizado con Vulkan",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 74,
+      "category": "Restauración",
+      "name": "scikit-image",
+      "upstream": "https://github.com/scikit-image/scikit-image",
+      "resource_tier": "light",
+      "purpose": "restauración y medición de imágenes",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 75,
+      "category": "Restauración",
+      "name": "PyWavelets",
+      "upstream": "https://github.com/PyWavelets/pywt",
+      "resource_tier": "light",
+      "purpose": "reducción de ruido multiescala",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 76,
+      "category": "Audio y subtítulos",
+      "name": "SoundFile",
+      "upstream": "https://github.com/bastibe/python-soundfile",
+      "resource_tier": "light",
+      "purpose": "lectura y escritura de voz y audio",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "soundfile"
+    },
+    {
+      "id": 77,
+      "category": "Audio y subtítulos",
+      "name": "Pedalboard",
+      "upstream": "https://github.com/spotify/pedalboard",
+      "resource_tier": "light",
+      "purpose": "efectos, ecualización y dinámica",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pedalboard"
+    },
+    {
+      "id": 78,
+      "category": "Audio y subtítulos",
+      "name": "PyLoudNorm",
+      "upstream": "https://github.com/csteinmetz1/pyloudnorm",
+      "resource_tier": "light",
+      "purpose": "medición y ajuste de sonoridad",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pyloudnorm"
+    },
+    {
+      "id": 79,
+      "category": "Audio y subtítulos",
+      "name": "librosa",
+      "upstream": "https://github.com/librosa/librosa",
+      "resource_tier": "light",
+      "purpose": "análisis de ritmo, espectro y audio",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "librosa"
+    },
+    {
+      "id": 80,
+      "category": "Audio y subtítulos",
+      "name": "Audacity",
+      "upstream": "https://github.com/audacity/audacity",
+      "resource_tier": "medium",
+      "purpose": "edición y revisión de audio",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 81,
+      "category": "Audio y subtítulos",
+      "name": "RNNoise",
+      "upstream": "https://github.com/xiph/rnnoise",
+      "resource_tier": "light",
+      "purpose": "reducción de ruido de voz",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 82,
+      "category": "Audio y subtítulos",
+      "name": "noisereduce",
+      "upstream": "https://github.com/timsainb/noisereduce",
+      "resource_tier": "light",
+      "purpose": "reducción de ruido por espectro",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 83,
+      "category": "Audio y subtítulos",
+      "name": "Rubber Band",
+      "upstream": "https://github.com/breakfastquay/rubberband",
+      "resource_tier": "medium",
+      "purpose": "ajuste de tiempo y tono sin deformar voz",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 84,
+      "category": "Audio y subtítulos",
+      "name": "faster-whisper",
+      "upstream": "https://github.com/SYSTRAN/faster-whisper",
+      "resource_tier": "heavy",
+      "purpose": "transcripción y tiempos de diálogo",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 85,
+      "category": "Audio y subtítulos",
+      "name": "pysubs2",
+      "upstream": "https://github.com/tkarabela/pysubs2",
+      "resource_tier": "light",
+      "purpose": "edición y conversiones de subtítulos",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pysubs2"
+    },
+    {
+      "id": 86,
+      "category": "Audio y subtítulos",
+      "name": "Subtitle Edit",
+      "upstream": "https://github.com/SubtitleEdit/subtitleedit",
+      "resource_tier": "medium",
+      "purpose": "revisión visual de subtítulos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 87,
+      "category": "Audio y subtítulos",
+      "name": "Montreal Forced Aligner",
+      "upstream": "https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner",
+      "resource_tier": "heavy",
+      "purpose": "alineación de habla y texto",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 88,
+      "category": "Audio y subtítulos",
+      "name": "Rhubarb Lip Sync",
+      "upstream": "https://github.com/DanielSWolf/rhubarb-lip-sync",
+      "resource_tier": "light",
+      "purpose": "poses de boca temporizadas",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 89,
+      "category": "Audio y subtítulos",
+      "name": "Piper",
+      "upstream": "https://github.com/OHF-Voice/piper1-gpl",
+      "resource_tier": "medium",
+      "purpose": "voz sintética local; revisar licencia de voz",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 90,
+      "category": "Audio y subtítulos",
+      "name": "SpeechBrain",
+      "upstream": "https://github.com/speechbrain/speechbrain",
+      "resource_tier": "heavy",
+      "purpose": "procesamiento y mejora de voz",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 91,
+      "category": "QA y entrega",
+      "name": "MediaInfo",
+      "upstream": "https://github.com/MediaArea/MediaInfo",
+      "resource_tier": "light",
+      "purpose": "inspección de formato y metadatos",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "mediainfo",
+      "local_test": "Linux smoke-tested; not evidence of a new Windows installation."
+    },
+    {
+      "id": 92,
+      "category": "QA y entrega",
+      "name": "VMAF",
+      "upstream": "https://github.com/Netflix/vmaf",
+      "resource_tier": "medium",
+      "purpose": "comparación perceptual de codificación",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "vmaf"
+    },
+    {
+      "id": 93,
+      "category": "QA y entrega",
+      "name": "FFmpeg Quality Metrics",
+      "upstream": "https://github.com/slhck/ffmpeg-quality-metrics",
+      "resource_tier": "light",
+      "purpose": "comparación por lotes; no duplicar métricas como herramientas",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "ffmpeg-quality-metrics"
+    },
+    {
+      "id": 94,
+      "category": "QA y entrega",
+      "name": "QCTools",
+      "upstream": "https://github.com/bavc/qctools",
+      "resource_tier": "medium",
+      "purpose": "inspección visual de defectos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 95,
+      "category": "QA y entrega",
+      "name": "MediaConch",
+      "upstream": "https://github.com/MediaArea/MediaConch",
+      "resource_tier": "medium",
+      "purpose": "validación de políticas de archivo",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 96,
+      "category": "QA y entrega",
+      "name": "IQA-PyTorch",
+      "upstream": "https://github.com/chaofengc/IQA-PyTorch",
+      "resource_tier": "heavy",
+      "purpose": "indicadores de calidad de imagen; no puntaje artístico",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 97,
+      "category": "QA y entrega",
+      "name": "PIQ",
+      "upstream": "https://github.com/photosynthesis-team/piq",
+      "resource_tier": "heavy",
+      "purpose": "métricas perceptuales de imagen",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 98,
+      "category": "QA y entrega",
+      "name": "ffmpeg-normalize",
+      "upstream": "https://github.com/slhck/ffmpeg-normalize",
+      "resource_tier": "light",
+      "purpose": "normalización automatizada multipista",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 99,
+      "category": "QA y entrega",
+      "name": "GPAC",
+      "upstream": "https://github.com/gpac/gpac",
+      "resource_tier": "medium",
+      "purpose": "empaquetado y verificación MP4",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 100,
+      "category": "QA y entrega",
+      "name": "Bento4",
+      "upstream": "https://github.com/axiomatic-systems/Bento4",
+      "resource_tier": "medium",
+      "purpose": "inspección y manipulación de contenedores MP4",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 101,
+      "category": "QA y entrega",
+      "name": "ExifTool",
+      "upstream": "https://github.com/exiftool/exiftool",
+      "resource_tier": "light",
+      "purpose": "inspección y limpieza de metadatos",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 102,
+      "category": "QA y entrega",
+      "name": "FLAC",
+      "upstream": "https://github.com/xiph/flac",
+      "resource_tier": "light",
+      "purpose": "exportación y verificación lossless de audio propio",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 103,
+      "category": "QA y entrega",
+      "name": "Opus Tools",
+      "upstream": "https://github.com/xiph/opus-tools",
+      "resource_tier": "light",
+      "purpose": "exportación de audio comprimido con CLI",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 104,
+      "category": "QA y entrega",
+      "name": "Av1an",
+      "upstream": "https://github.com/rust-av/Av1an",
+      "resource_tier": "medium",
+      "purpose": "codificación por escenas y optimización",
+      "status": "candidate_pending_audit"
+    },
+    {
+      "id": 105,
+      "category": "QA y entrega",
+      "name": "python-lottie",
+      "upstream": "https://gitlab.com/mattbas/python-lottie",
+      "resource_tier": "light",
+      "purpose": "títulos gráficos animados y exportación",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "python-lottie"
+    },
+    {
+      "id": 106,
+      "category": "Audio y subtítulos",
+      "name": "edge-tts",
+      "upstream": "https://github.com/rany2/edge-tts",
+      "resource_tier": "light",
+      "purpose": "voz y pruebas de diálogos con licencias y términos revisados",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "edge-tts"
+    },
+    {
+      "id": 107,
+      "category": "Audio y subtítulos",
+      "name": "pyttsx3",
+      "upstream": "https://github.com/nateshmbhat/pyttsx3",
+      "resource_tier": "light",
+      "purpose": "voz y pruebas de diálogos con licencias y términos revisados",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pyttsx3"
+    },
+    {
+      "id": 108,
+      "category": "Montaje",
+      "name": "pytweening",
+      "upstream": "https://github.com/asweigart/pytweening",
+      "resource_tier": "light",
+      "purpose": "curvas de movimiento y animación de parámetros",
+      "status": "windows_install_verified_prior_phase",
+      "registry_id": "pytweening"
+    }
+  ],
+  "previously_verified_windows_count": 23
+}
