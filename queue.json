@@ -142,7 +142,9 @@
         "AM-002"
       ],
       "acceptance": "Use documented official APIs and authorized account scopes for YouTube, Instagram, TikTok and Facebook where supported. Queue, schedule, pause, retry, deduplicate and verify post IDs; mock tests only until actual account authorization. No uploads or paid APIs without configured consent; keep tokens out of Git. Support direct upload of imported or generated MP4, even without editing; use manual and opt-in scheduled modes per docs/generation-social-noxy.md.",
-      "state": "pending"
+      "state": "running",
+      "lease": "8e82c45ef39f4f5b844c9f2bd50a2047",
+      "lease_until": "2026-12-27T04:32:17+00:00"
     },
     {
       "id": "AM-GEN-001",
@@ -370,6 +372,13 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-GEN-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented BaseVideoGenerator adapter interface and VideoGenerationService (/api/generation/engines, /api/generation/jobs, /api/generation/jobs/{id}/cancel) with explicit capability metadata, .00 default cost-ceiling enforcement (CostPolicyError HTTP 403 blocks paid external providers without ever auto-switching), SQLite persistent job tracking, progress updates, cooperative cancellation and honest remote-access diagnostics. Verified with pytest tests/test_generation_engines.py -v: 3 passed in 19.58s — generated 3 real playable H264 MP4 outputs verified by ffprobe (local_procedural_cinema text_to_video , local_image_motion image_to_video , local_blender_3d character_animation via Blender 5.3.0 headless ), verified cooperative job cancellation (status=cancelled), missing-input error handling, and honest access-blocker reporting for unconfigured remote_hf_zero_gpu and blocked external_paid_api (Runway/Kling/Sora require explicit user credentials/budget)."
+    },
+    {
+      "time": "2026-12-27T03:32:17+00:00",
+      "task": "AM-SOCIAL-001",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
