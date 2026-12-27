@@ -25,12 +25,14 @@
       "id": "AO-AUTO-002",
       "role": "antigravity",
       "title": "Verify and activate account-authenticated relay on Windows",
-      "state": "pending",
+      "state": "running",
       "depends_on": [
         "AO-AUTO-001",
         "AO-002"
       ],
-      "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers."
+      "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers.",
+      "lease": "ba045cd6cf474721bbf9e99181f60f1a",
+      "lease_until": "2026-12-27T04:41:36+00:00"
     },
     {
       "id": "AM-POLISH-002",
@@ -495,6 +497,13 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-REF-002 in Atlas Motion desktop app and authenticated NOXY IPC v1 on Windows 10.0.19045 x64. Reused integrations/references.py contract and docs/reference-cli.md. Verified: (1) py -m unittest discover -s integrations -p test_references.py -v -> 4 tests passed in 0.752s on Windows; (2) integrated ReferenceMemoryStore (private local SQLite outside Git), 10-skill creative catalog, public link registration (status=not_analyzed, zero scraping/downloads), permitted local FFmpeg/FFprobe cut/RGB/luma/frame-change analysis (preserving original clip), searchable local cards, editable preference corrections (lighting/camera/style/rhythm/vfx/continuity/constraints updating future atlas-motion/storyboard@1 prompts without weight training), Referencias & Memoria UI tab, and authenticated /api/v1/noxy/references/* endpoints; (3) pytest tests/test_reference_memory.py -v -> passed in 8.83s. Real semantic multimodal analysis status (reported separately): live probe confirmed deterministic local visual analysis is active at USD 0.00, while local semantic VLM weights are NOT installed under the ~4.9 GB free disk / 6 GB usable RAM budget and external multimodal APIs remain opt-in pending credentials."
+    },
+    {
+      "time": "2026-12-27T03:41:36+00:00",
+      "task": "AO-AUTO-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
