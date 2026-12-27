@@ -37,14 +37,13 @@
       "id": "AM-POLISH-002",
       "role": "antigravity",
       "title": "Install and integrate Final Polish tools into Windows editor",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AM-POLISH-001",
         "AM-CINE-003"
       ],
       "acceptance": "Read docs/final-polish.md. Reuse existing tools; audit and install suitable new lightweight QC/restoration tools, license checks, GPU/storage tests, individual smoke-test evidence. Integrate before/after preview, optional filters, issue timestamps and per-plan regeneration handoff. Never apply loss-inducing changes automatically or claim 4K AI enhancement without actual verification.",
-      "lease": "14855f112ea64875b78f1bce001aa19c",
-      "lease_until": "2026-12-27T04:43:50+00:00"
+      "evidence": "Completed AM-POLISH-002 in Atlas Motion Windows desktop editor on Windows 10.0.19045 x64. Verified: (1) py -m unittest discover -s integrations -p test_polish.py -v -> 3 tests passed in 2.944s; (2) audited FFmpeg 9.0.2 filters (deband/deflicker/minterpolate/ssim/psnr/libvmaf/blackdetect/freezedetect/silencedetect/loudnorm=True; libplacebo=False), verified vulkaninfo present on Vega 11, installed ffmpeg-quality-metrics 3.15.2 (MIT, <1 MB), smoke-tested real aligned SSIM/PSNR/VMAF (24 frames, vmaf_mean=91.40, ssim_mean=0.9659), and recorded 24 verified tools + 16 deferred/remote audits in TOOL_REGISTRY.json without duplicating Real-ESRGAN/RIFE; (3) integrated Final Polish & QC panel (atlas_motion/engines/final_polish.py, /api/polish/*, Final Polish & QC UI tab) with side-by-side before/after A/B video preview, preview/professional/cinema presets, strictly opt-in filters, review interval timestamps (never auto-deleting artistic black/freeze/silence), measured input/output specs without fake AI quality %, Lanczos conventional-scaling disclosure (no false 4K AI claims), short-clip <3s FFmpeg 9.0.2 loudnorm fallback (dynaudnorm), and per-shot regeneration handoff to storyboard retry; (4) pytest tests/test_final_polish.py -v -> passed in 28.38s (including VMAF comparison, original preservation, 720p Lanczos & 30fps minterpolate)."
     },
     {
       "id": "AM-001",
@@ -552,6 +551,13 @@
       "role": "gpt",
       "action": "claimed",
       "detail": "Director and montage module"
+    },
+    {
+      "time": "2026-12-27T03:48:09+00:00",
+      "task": "AM-POLISH-002",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-POLISH-002 in Atlas Motion Windows desktop editor on Windows 10.0.19045 x64. Verified: (1) py -m unittest discover -s integrations -p test_polish.py -v -> 3 tests passed in 2.944s; (2) audited FFmpeg 9.0.2 filters (deband/deflicker/minterpolate/ssim/psnr/libvmaf/blackdetect/freezedetect/silencedetect/loudnorm=True; libplacebo=False), verified vulkaninfo present on Vega 11, installed ffmpeg-quality-metrics 3.15.2 (MIT, <1 MB), smoke-tested real aligned SSIM/PSNR/VMAF (24 frames, vmaf_mean=91.40, ssim_mean=0.9659), and recorded 24 verified tools + 16 deferred/remote audits in TOOL_REGISTRY.json without duplicating Real-ESRGAN/RIFE; (3) integrated Final Polish & QC panel (atlas_motion/engines/final_polish.py, /api/polish/*, Final Polish & QC UI tab) with side-by-side before/after A/B video preview, preview/professional/cinema presets, strictly opt-in filters, review interval timestamps (never auto-deleting artistic black/freeze/silence), measured input/output specs without fake AI quality %, Lanczos conventional-scaling disclosure (no false 4K AI claims), short-clip <3s FFmpeg 9.0.2 loudnorm fallback (dynaudnorm), and per-shot regeneration handoff to storyboard retry; (4) pytest tests/test_final_polish.py -v -> passed in 28.38s (including VMAF comparison, original preservation, 720p Lanczos & 30fps minterpolate)."
     }
   ]
 }
