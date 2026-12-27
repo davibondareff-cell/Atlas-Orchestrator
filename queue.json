@@ -82,7 +82,8 @@
         "AM-005",
         "AM-GEN-001",
         "AM-NOXY-001",
-        "AM-SOCIAL-001"
+        "AM-SOCIAL-001",
+        "AM-REF-002"
       ],
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     },
@@ -158,6 +159,27 @@
         "AM-002"
       ],
       "acceptance": "Read docs/generation-social-noxy.md. Implement persistent authenticated local interface and job lifecycle; expose create/import/generate/export/prepare/schedule/cancel/status, with mocks for unavailable providers. Respect local project boundaries, cost and publication policies. Verify NOXY integration against real available runtime; do not claim real access with mocks.",
+      "state": "pending"
+    },
+    {
+      "id": "AM-REF-001",
+      "role": "gpt",
+      "title": "Implement cinematic reference cards, shot analysis and original prompt skills",
+      "depends_on": [
+        "AO-001"
+      ],
+      "acceptance": "Read docs/reference-learning.md. Implement a local reference schema, deterministic video analysis on synthetic/user-authorized footage, original storyboard templates and preference-aware prompt contracts. Test provenance, inaccessible-reference status and correction support.",
+      "state": "pending"
+    },
+    {
+      "id": "AM-REF-002",
+      "role": "antigravity",
+      "title": "Integrate reference search, video understanding and creative memory in Atlas Motion and NOXY",
+      "depends_on": [
+        "AM-002",
+        "AM-REF-001"
+      ],
+      "acceptance": "Read docs/reference-learning.md. Integrate official accessible links and permitted video analysis, the creative skills catalog, local searchable structured reference cards and original template workflows. Verify real available multimodal access within resource/cost constraints. No unauthorized media downloads or secret data in the public repo. User corrections improve future output; do not claim model weight training or perfect understanding.",
       "state": "pending"
     }
   ],
@@ -259,6 +281,20 @@
       "role": "antigravity",
       "action": "submitted",
       "detail": "Explicit generation and NOXY control scope"
+    },
+    {
+      "time": "2026-12-27T03:19:01.547Z",
+      "task": "AM-REF-001",
+      "role": "gpt",
+      "action": "submitted",
+      "detail": "Reference intelligence and reusable cinematic skills"
+    },
+    {
+      "time": "2026-12-27T03:19:01.547Z",
+      "task": "AM-REF-002",
+      "role": "antigravity",
+      "action": "submitted",
+      "detail": "Reference intelligence and reusable cinematic skills"
     }
   ]
 }
