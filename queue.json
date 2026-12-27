@@ -172,7 +172,9 @@
         "AO-001"
       ],
       "acceptance": "Read docs/reference-learning.md. Implement a local reference schema, deterministic video analysis on synthetic/user-authorized footage, original storyboard templates and preference-aware prompt contracts. Test provenance, inaccessible-reference status and correction support.",
-      "state": "pending"
+      "state": "running",
+      "lease": "refs-1798341925721",
+      "lease_until": "2026-12-27T04:25:25.721Z"
     },
     {
       "id": "AM-REF-002",
@@ -319,6 +321,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:25:25.721Z",
+      "task": "AM-REF-001",
+      "role": "gpt",
+      "action": "claimed",
+      "detail": "Implement local reference analysis and reusable creative templates"
     }
   ]
 }
