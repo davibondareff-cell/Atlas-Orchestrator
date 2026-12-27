@@ -75,7 +75,7 @@
       "depends_on": [
         "AM-001"
       ],
-      "acceptance": "Evaluate at least 100 relevant candidates individually for license, platform, resource needs, maintenance and real functionality. No candidate is counted as installed."
+      "acceptance": "Evaluate at least 100 relevant candidates individually for license, platform, resource needs, maintenance and real functionality. No candidate is counted as installed. Prioritize docs/phase-tool-catalog.json (108 candidates) and validate upstream, versions/licenses and contribution individually; supply audited batches to Antigravity rather than waiting on the full list."
     },
     {
       "id": "AM-004",
@@ -110,7 +110,8 @@
         "AM-SOCIAL-001",
         "AM-REF-002",
         "AM-POLISH-002",
-        "AM-DIRECTOR-002"
+        "AM-DIRECTOR-002",
+        "AM-DIRECTOR-TOOLS"
       ],
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     },
@@ -242,14 +243,13 @@
       "id": "AM-DIRECTOR-001",
       "role": "gpt",
       "title": "Build structured narrative continuity checks and real montage tools",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AM-REF-001",
         "AM-CINE-001"
       ],
       "acceptance": "Implement continuity state and shot prompts with explicit intentional transitions; local montage trimming, zoom, slow motion, cuts and fades; original Blender background/compositing test where available.",
-      "lease": "direction-1798343070402",
-      "lease_until": "2026-12-27T04:44:30.402Z"
+      "evidence": "Published director.py, montage.py, blender_background.py, tests and docs. 3 director/montage tests passed: continuity flags and prompts, real MP4 with trim/animated zoom/half-speed/dissolve/cut, chroma key on synthetic footage. Blender 4.3.2 CPU rendered original 320x180 background PNG at 32 samples. MLT rendered a synthetic MP4; ImageMagick resized background; MediaInfo read duration. These reuse Linux tools, not new Windows installations. Catalog contains 108 candidates; 23 prior Windows verified registry matches. Semantic video verification and Windows integration pending."
     },
     {
       "id": "AM-DIRECTOR-002",
@@ -261,7 +261,17 @@
         "AM-CINE-003",
         "AM-REF-002"
       ],
-      "acceptance": "Read docs/director-editing.md. Reuse installed Blender, FFmpeg, OTIO, MoviePy, OpenCV; integrate real edits, narrative continuity, original scene/background cameras and compositing. Review additional candidate tools and install only verified compatible additions. Validate on Windows and distinguish deterministic state checks from semantic video verification."
+      "acceptance": "Read docs/director-editing.md. Reuse installed Blender, FFmpeg, OTIO, MoviePy, OpenCV; integrate real edits, narrative continuity, original scene/background cameras and compositing. Review additional candidate tools and install only verified compatible additions. Validate on Windows and distinguish deterministic state checks from semantic video verification. Use docs/phase-tool-catalog.json as phased installation backlog, at least 100 verified independent tools across the phase; 23 prior registry matches must be verified for actual integration. Install lightweight tools in batches and report individual blockers, not candidates as installs."
+    },
+    {
+      "id": "AM-DIRECTOR-TOOLS",
+      "role": "antigravity",
+      "state": "pending",
+      "depends_on": [
+        "AM-DIRECTOR-001"
+      ],
+      "title": "Install and verify 100 editing, continuity and finishing tools in batches",
+      "acceptance": "Use docs/phase-tool-catalog.json; target at least 100 independently useful installations, with real tests and license/resource review. Reconcile existing verified registry entries; collaborate with GPT audit AM-003 in batches. Start lightweight native tools, including MLT and ImageMagick if compatible, defer incompatible/heavy candidates and evaluate alternatives. Update TOOL_REGISTRY.json, no paid fallback, no duplicate or dependency-only counts."
     }
   ],
   "events": [
@@ -558,6 +568,13 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-POLISH-002 in Atlas Motion Windows desktop editor on Windows 10.0.19045 x64. Verified: (1) py -m unittest discover -s integrations -p test_polish.py -v -> 3 tests passed in 2.944s; (2) audited FFmpeg 9.0.2 filters (deband/deflicker/minterpolate/ssim/psnr/libvmaf/blackdetect/freezedetect/silencedetect/loudnorm=True; libplacebo=False), verified vulkaninfo present on Vega 11, installed ffmpeg-quality-metrics 3.15.2 (MIT, <1 MB), smoke-tested real aligned SSIM/PSNR/VMAF (24 frames, vmaf_mean=91.40, ssim_mean=0.9659), and recorded 24 verified tools + 16 deferred/remote audits in TOOL_REGISTRY.json without duplicating Real-ESRGAN/RIFE; (3) integrated Final Polish & QC panel (atlas_motion/engines/final_polish.py, /api/polish/*, Final Polish & QC UI tab) with side-by-side before/after A/B video preview, preview/professional/cinema presets, strictly opt-in filters, review interval timestamps (never auto-deleting artistic black/freeze/silence), measured input/output specs without fake AI quality %, Lanczos conventional-scaling disclosure (no false 4K AI claims), short-clip <3s FFmpeg 9.0.2 loudnorm fallback (dynaudnorm), and per-shot regeneration handoff to storyboard retry; (4) pytest tests/test_final_polish.py -v -> passed in 28.38s (including VMAF comparison, original preservation, 720p Lanczos & 30fps minterpolate)."
+    },
+    {
+      "time": "2026-12-27T03:51:00.209Z",
+      "task": "AM-DIRECTOR-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "Published director.py, montage.py, blender_background.py, tests and docs. 3 director/montage tests passed: continuity flags and prompts, real MP4 with trim/animated zoom/half-speed/dissolve/cut, chroma key on synthetic footage. Blender 4.3.2 CPU rendered original 320x180 background PNG at 32 samples. MLT rendered a synthetic MP4; ImageMagick resized background; MediaInfo read duration. These reuse Linux tools, not new Windows installations. Catalog contains 108 candidates; 23 prior Windows verified registry matches. Semantic video verification and Windows integration pending."
     }
   ]
 }
