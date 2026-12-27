@@ -142,9 +142,8 @@
         "AM-002"
       ],
       "acceptance": "Use documented official APIs and authorized account scopes for YouTube, Instagram, TikTok and Facebook where supported. Queue, schedule, pause, retry, deduplicate and verify post IDs; mock tests only until actual account authorization. No uploads or paid APIs without configured consent; keep tokens out of Git. Support direct upload of imported or generated MP4, even without editing; use manual and opt-in scheduled modes per docs/generation-social-noxy.md.",
-      "state": "running",
-      "lease": "8e82c45ef39f4f5b844c9f2bd50a2047",
-      "lease_until": "2026-12-27T04:32:17+00:00"
+      "state": "done",
+      "evidence": "Completed AM-SOCIAL-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented official-API contract adapters and SQLite-persisted SocialPublishingManager (/api/social/platforms, /accounts, /posts/prepare, /execute, /pause, /resume, /cancel, /retry, /reconcile, /scheduler/tick) covering YouTube Data API v3 (videos.insert), Instagram Reels Graph API, TikTok Content Posting API and Facebook Reels/Video Graph API. Supports direct MP4 validation & preparation without prior editing, manual vs opt-in scheduled publishing, explicit account authorization & allow_auto_publish policy enforcement (HTTP 403 without consent), SHA-256 deduplication (HTTP 409 on duplicate), pause/resume/cancel/retry, confirmed provider_post_id persistence, pending_reconciliation state on ambiguous responses, and OAuth tokens resolved strictly via local environment variables outside Git. Verified with pytest tests/test_social_publishing.py -v: 2 passed in 5.49s using deterministic mock transports only. Real social uploads remain disabled until user connects authorized accounts and sets local OAuth credentials."
     },
     {
       "id": "AM-GEN-001",
@@ -409,6 +408,13 @@
       "role": "gpt",
       "action": "claimed",
       "detail": "Implement dispatcher"
+    },
+    {
+      "time": "2026-12-27T03:34:12+00:00",
+      "task": "AM-SOCIAL-001",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-SOCIAL-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented official-API contract adapters and SQLite-persisted SocialPublishingManager (/api/social/platforms, /accounts, /posts/prepare, /execute, /pause, /resume, /cancel, /retry, /reconcile, /scheduler/tick) covering YouTube Data API v3 (videos.insert), Instagram Reels Graph API, TikTok Content Posting API and Facebook Reels/Video Graph API. Supports direct MP4 validation & preparation without prior editing, manual vs opt-in scheduled publishing, explicit account authorization & allow_auto_publish policy enforcement (HTTP 403 without consent), SHA-256 deduplication (HTTP 409 on duplicate), pause/resume/cancel/retry, confirmed provider_post_id persistence, pending_reconciliation state on ambiguous responses, and OAuth tokens resolved strictly via local environment variables outside Git. Verified with pytest tests/test_social_publishing.py -v: 2 passed in 5.49s using deterministic mock transports only. Real social uploads remain disabled until user connects authorized accounts and sets local OAuth credentials."
     }
   ]
 }
