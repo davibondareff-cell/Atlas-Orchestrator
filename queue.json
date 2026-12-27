@@ -175,9 +175,8 @@
         "AM-002"
       ],
       "acceptance": "Read docs/generation-social-noxy.md. Implement persistent authenticated local interface and job lifecycle; expose create/import/generate/export/prepare/schedule/cancel/status, with mocks for unavailable providers. Respect local project boundaries, cost and publication policies. Verify NOXY integration against real available runtime; do not claim real access with mocks.",
-      "state": "running",
-      "lease": "3fcd73832119488b9ed0752edcb584c0",
-      "lease_until": "2026-12-27T04:34:16+00:00"
+      "state": "done",
+      "evidence": "Completed AM-NOXY-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented persistent authenticated local HTTP/IPC v1 bridge (/api/v1/noxy/contract, /projects, /projects/{id}/import, /generate, /export, /publish/prepare, /publish/schedule, /jobs/{id}/cancel, /jobs/{id}) using constant-time Bearer token authentication (local secret stored outside Git), strict authorized project/export path-boundary validation (HTTP 403 on host path traversal), USD 0.00 default cost-ceiling enforcement (HTTP 403 on paid provider requests), opt-in social publication consent enforcement (HTTP 403 on unauthorized schedule), and SQLite job persistence across restarts. Verified with pytest tests/test_noxy_integration.py -v (2 passed in 6.98s): full authenticated create->generate real H264 MP4->export vertical MP4->prepare publish->cancel->restart persistence verified, plus live non-destructive handshake against the actual local NOXY AI server runtime (loopback detection + authenticated /api/state 200 OK using ephemeral test data dir, zero modifications to NOXY AI). Full Atlas Motion regression suite passed: 15/15 tests in 68.71s. External cloud video/social providers remain mocked/opt-in pending user credentials."
     },
     {
       "id": "AM-REF-001",
@@ -430,6 +429,13 @@
       "role": "gpt",
       "action": "done",
       "detail": "atlas_orchestrator/relay.py, relay.example.json, tests/test_relay.py, docs/automatic-relay.md published. 12 tests passed including real temporary Git remote claim/publish/relay with simulated agents, changed-scope rejection, no API-key env fallback, result validation, cooldown/retry. Cloud Codex login status reports ChatGPT; actual Windows CLI/account billing verification and scheduler activation pending AO-AUTO-002."
+    },
+    {
+      "time": "2026-12-27T03:38:34+00:00",
+      "task": "AM-NOXY-001",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-NOXY-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented persistent authenticated local HTTP/IPC v1 bridge (/api/v1/noxy/contract, /projects, /projects/{id}/import, /generate, /export, /publish/prepare, /publish/schedule, /jobs/{id}/cancel, /jobs/{id}) using constant-time Bearer token authentication (local secret stored outside Git), strict authorized project/export path-boundary validation (HTTP 403 on host path traversal), USD 0.00 default cost-ceiling enforcement (HTTP 403 on paid provider requests), opt-in social publication consent enforcement (HTTP 403 on unauthorized schedule), and SQLite job persistence across restarts. Verified with pytest tests/test_noxy_integration.py -v (2 passed in 6.98s): full authenticated create->generate real H264 MP4->export vertical MP4->prepare publish->cancel->restart persistence verified, plus live non-destructive handshake against the actual local NOXY AI server runtime (loopback detection + authenticated /api/state 200 OK using ephemeral test data dir, zero modifications to NOXY AI). Full Atlas Motion regression suite passed: 15/15 tests in 68.71s. External cloud video/social providers remain mocked/opt-in pending user credentials."
     }
   ]
 }
