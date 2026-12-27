@@ -117,7 +117,9 @@
         "AO-002"
       ],
       "acceptance": "Read docs/cinematic-handoff.md. Verify existing tools and install priority light tools in isolated environments. Measure storage and RAM, validate licenses, record versions and individual smoke tests. Work independently of full 100-tool audit.",
-      "state": "pending"
+      "state": "running",
+      "lease": "010a345346ce4e8d9b2fd360432caa1a",
+      "lease_until": "2026-12-27T04:19:53+00:00"
     },
     {
       "id": "AM-CINE-003",
@@ -295,6 +297,13 @@
       "role": "antigravity",
       "action": "submitted",
       "detail": "Reference intelligence and reusable cinematic skills"
+    },
+    {
+      "time": "2026-12-27T03:19:53+00:00",
+      "task": "AM-CINE-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
     }
   ]
 }
