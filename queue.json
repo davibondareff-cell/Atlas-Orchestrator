@@ -95,7 +95,8 @@
         "AM-GEN-001",
         "AM-NOXY-001",
         "AM-SOCIAL-001",
-        "AM-REF-002"
+        "AM-REF-002",
+        "AM-POLISH-002"
       ],
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     },
@@ -210,6 +211,29 @@
       ],
       "acceptance": "Local dispatcher with approved task scope, account session checks, lease publication, bounded runtime, private logs and automated handoff tests; no API-key fallback.",
       "evidence": "atlas_orchestrator/relay.py, relay.example.json, tests/test_relay.py, docs/automatic-relay.md published. 12 tests passed including real temporary Git remote claim/publish/relay with simulated agents, changed-scope rejection, no API-key env fallback, result validation, cooldown/retry. Cloud Codex login status reports ChatGPT; actual Windows CLI/account billing verification and scheduler activation pending AO-AUTO-002."
+    },
+    {
+      "id": "AM-POLISH-001",
+      "role": "gpt",
+      "title": "Implement real finishing tools and automated video quality review",
+      "state": "running",
+      "depends_on": [
+        "AM-CINE-001"
+      ],
+      "acceptance": "Add local quality inspection (black/frozen frames, silence, format and objective aligned-source metrics) and optional debanding, deflicker, high-quality resampling and interpolation; validate with synthetic media.",
+      "lease": "polish-1798342728748",
+      "lease_until": "2026-12-27T04:38:48.748Z"
+    },
+    {
+      "id": "AM-POLISH-002",
+      "role": "antigravity",
+      "title": "Install and integrate Final Polish tools into Windows editor",
+      "state": "pending",
+      "depends_on": [
+        "AM-POLISH-001",
+        "AM-CINE-003"
+      ],
+      "acceptance": "Read docs/final-polish.md. Reuse existing tools; audit and install suitable new lightweight QC/restoration tools, license checks, GPU/storage tests, individual smoke-test evidence. Integrate before/after preview, optional filters, issue timestamps and per-plan regeneration handoff. Never apply loss-inducing changes automatically or claim 4K AI enhancement without actual verification."
     }
   ],
   "events": [
@@ -436,6 +460,20 @@
       "role": "antigravity",
       "action": "done",
       "detail": "Completed AM-NOXY-001 in Atlas Motion desktop app on Windows 10.0.19045 x64. Implemented persistent authenticated local HTTP/IPC v1 bridge (/api/v1/noxy/contract, /projects, /projects/{id}/import, /generate, /export, /publish/prepare, /publish/schedule, /jobs/{id}/cancel, /jobs/{id}) using constant-time Bearer token authentication (local secret stored outside Git), strict authorized project/export path-boundary validation (HTTP 403 on host path traversal), USD 0.00 default cost-ceiling enforcement (HTTP 403 on paid provider requests), opt-in social publication consent enforcement (HTTP 403 on unauthorized schedule), and SQLite job persistence across restarts. Verified with pytest tests/test_noxy_integration.py -v (2 passed in 6.98s): full authenticated create->generate real H264 MP4->export vertical MP4->prepare publish->cancel->restart persistence verified, plus live non-destructive handshake against the actual local NOXY AI server runtime (loopback detection + authenticated /api/state 200 OK using ephemeral test data dir, zero modifications to NOXY AI). Full Atlas Motion regression suite passed: 15/15 tests in 68.71s. External cloud video/social providers remain mocked/opt-in pending user credentials."
+    },
+    {
+      "time": "2026-12-27T03:38:48.748Z",
+      "task": "AM-POLISH-001",
+      "role": "gpt",
+      "action": "claimed",
+      "detail": "Final Polish finishing and quality control"
+    },
+    {
+      "time": "2026-12-27T03:38:48.748Z",
+      "task": "AM-POLISH-002",
+      "role": "antigravity",
+      "action": "submitted",
+      "detail": "Final Polish finishing and quality control"
     }
   ]
 }
