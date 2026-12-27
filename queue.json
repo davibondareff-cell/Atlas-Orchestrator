@@ -210,9 +210,8 @@
         "AM-REF-001"
       ],
       "acceptance": "Read docs/reference-learning.md. Integrate official accessible links and permitted video analysis, the creative skills catalog, local searchable structured reference cards and original template workflows. Verify real available multimodal access within resource/cost constraints. No unauthorized media downloads or secret data in the public repo. User corrections improve future output; do not claim model weight training or perfect understanding. Reuse integrations/references.py and docs/reference-cli.md; verify the local UI and real semantic analysis separately.",
-      "state": "running",
-      "lease": "d8daea1c14364e1983303c1544145ca4",
-      "lease_until": "2026-12-27T04:39:12+00:00"
+      "state": "done",
+      "evidence": "Completed AM-REF-002 in Atlas Motion desktop app and authenticated NOXY IPC v1 on Windows 10.0.19045 x64. Reused integrations/references.py contract and docs/reference-cli.md. Verified: (1) py -m unittest discover -s integrations -p test_references.py -v -> 4 tests passed in 0.752s on Windows; (2) integrated ReferenceMemoryStore (private local SQLite outside Git), 10-skill creative catalog, public link registration (status=not_analyzed, zero scraping/downloads), permitted local FFmpeg/FFprobe cut/RGB/luma/frame-change analysis (preserving original clip), searchable local cards, editable preference corrections (lighting/camera/style/rhythm/vfx/continuity/constraints updating future atlas-motion/storyboard@1 prompts without weight training), Referencias & Memoria UI tab, and authenticated /api/v1/noxy/references/* endpoints; (3) pytest tests/test_reference_memory.py -v -> passed in 8.83s. Real semantic multimodal analysis status (reported separately): live probe confirmed deterministic local visual analysis is active at USD 0.00, while local semantic VLM weights are NOT installed under the ~4.9 GB free disk / 6 GB usable RAM budget and external multimodal APIs remain opt-in pending credentials."
     },
     {
       "id": "AO-AUTO-001",
@@ -489,6 +488,13 @@
       "role": "gpt",
       "action": "done",
       "detail": "Published integrations/polish.py, test_polish.py and docs/final-polish.md. Three tests passed against FFmpeg 7.1.6: black/freeze/silence detection on synthetic footage, loudness/format analysis, identical-source SSIM/PSNR comparison, deband/deflicker/audio normalization render, 24->30 fps interpolated MP4, Lanczos 720p export, original retained. Nine new candidate tools/runtime variants documented, not installed. Windows UI integration and GPU tests pending AM-POLISH-002."
+    },
+    {
+      "time": "2026-12-27T03:41:31+00:00",
+      "task": "AM-REF-002",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-REF-002 in Atlas Motion desktop app and authenticated NOXY IPC v1 on Windows 10.0.19045 x64. Reused integrations/references.py contract and docs/reference-cli.md. Verified: (1) py -m unittest discover -s integrations -p test_references.py -v -> 4 tests passed in 0.752s on Windows; (2) integrated ReferenceMemoryStore (private local SQLite outside Git), 10-skill creative catalog, public link registration (status=not_analyzed, zero scraping/downloads), permitted local FFmpeg/FFprobe cut/RGB/luma/frame-change analysis (preserving original clip), searchable local cards, editable preference corrections (lighting/camera/style/rhythm/vfx/continuity/constraints updating future atlas-motion/storyboard@1 prompts without weight training), Referencias & Memoria UI tab, and authenticated /api/v1/noxy/references/* endpoints; (3) pytest tests/test_reference_memory.py -v -> passed in 8.83s. Real semantic multimodal analysis status (reported separately): live probe confirmed deterministic local visual analysis is active at USD 0.00, while local semantic VLM weights are NOT installed under the ~4.9 GB free disk / 6 GB usable RAM budget and external multimodal APIs remain opt-in pending credentials."
     }
   ]
 }
