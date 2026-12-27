@@ -268,14 +268,13 @@
     {
       "id": "AM-DIRECTOR-TOOLS",
       "role": "antigravity",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AM-DIRECTOR-001"
       ],
       "title": "Install and verify 100 editing, continuity and finishing tools in batches",
       "acceptance": "Use docs/phase-tool-catalog.json; target at least 100 independently useful installations, with real tests and license/resource review. Reconcile existing verified registry entries; collaborate with GPT audit AM-003 in batches. Start lightweight native tools, including MLT and ImageMagick if compatible, defer incompatible/heavy candidates and evaluate alternatives. Update TOOL_REGISTRY.json, no paid fallback, no duplicate or dependency-only counts.",
-      "lease": "3be95051e0d34c65b962ce707ef8ea71",
-      "lease_until": "2026-12-27T04:56:24+00:00"
+      "evidence": "Completed AM-DIRECTOR-TOOLS on Windows 10.0.19045 x64 (Python 3.12.16 isolated venv, USD 0.00 budget, ~2.89 GB free disk retained after installing Batch 1A native CLIs [+106.5 MB] and Batch 1B lightweight wheels [+106.6 MB]). Reconciled docs/phase-tool-catalog.json and updated TOOL_REGISTRY.json with 110 individually smoke-tested, non-duplicate, non-plumbing audiovisual tools (0 failures) and 73 individually audited deferred/remote/incompatible catalog entries. Newly installed & smoke-tested Windows native CLIs (winget hash-verified): ImageMagick 7.1.2-38 Q16-HDRI (plate resize/modulate), ExifTool 13.71 (MP4 metadata inspect), FLAC 1.5.0 (lossless encode/verify), Mozilla Opus Tools 0.2 (96kbps Opus encode). Newly installed & smoke-tested lightweight catalog/specialty wheels: auto-editor 31.13.0, ffmpeg-normalize 1.47.4, OpenEXR 3.5.5 (HDR float32 EXR R/W), pygfx 0.18.0, pygltflib 1.16.5, vidgear 0.4.1, imutils 0.5.4, rawpy 0.28.0, albumentations 2.0.8, aubio 0.4.9, midiutil 1.2.1, pywavefront 1.3.3, meshio 5.3.5, laspy 2.7.0, pypdf 7.4.2, uharfbuzz 0.57.0, hsluv 5.0.5, plus colour-science, scikit-image, PyWavelets, noisereduce and 80+ verified editing/color/3D/audio/subtitle/QA tools. Honest Windows blockers documented individually (not counted as installed): MLT (no standalone Windows winget package; bundled only in ~500MB+ Shotcut/Kdenlive), vidstab 1.7.4 (incompatible with OpenCV 5.1.0 due to removed cv2.BRISK_create; FFmpeg deshake + vidgear active), plus heavy CUDA/PyTorch/C++ candidates (OpenUSD, COLMAP, SAM 2, Real-ESRGAN, RIFE, faster-whisper, Natron, Kdenlive, etc.)."
     },
     {
       "id": "AM-BENCH-001",
@@ -630,6 +629,13 @@
       "role": "gpt",
       "action": "done",
       "detail": "Suite and control inspection verified"
+    },
+    {
+      "time": "2026-12-27T04:05:05+00:00",
+      "task": "AM-DIRECTOR-TOOLS",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-DIRECTOR-TOOLS on Windows 10.0.19045 x64 (Python 3.12.16 isolated venv, USD 0.00 budget, ~2.89 GB free disk retained after installing Batch 1A native CLIs [+106.5 MB] and Batch 1B lightweight wheels [+106.6 MB]). Reconciled docs/phase-tool-catalog.json and updated TOOL_REGISTRY.json with 110 individually smoke-tested, non-duplicate, non-plumbing audiovisual tools (0 failures) and 73 individually audited deferred/remote/incompatible catalog entries. Newly installed & smoke-tested Windows native CLIs (winget hash-verified): ImageMagick 7.1.2-38 Q16-HDRI (plate resize/modulate), ExifTool 13.71 (MP4 metadata inspect), FLAC 1.5.0 (lossless encode/verify), Mozilla Opus Tools 0.2 (96kbps Opus encode). Newly installed & smoke-tested lightweight catalog/specialty wheels: auto-editor 31.13.0, ffmpeg-normalize 1.47.4, OpenEXR 3.5.5 (HDR float32 EXR R/W), pygfx 0.18.0, pygltflib 1.16.5, vidgear 0.4.1, imutils 0.5.4, rawpy 0.28.0, albumentations 2.0.8, aubio 0.4.9, midiutil 1.2.1, pywavefront 1.3.3, meshio 5.3.5, laspy 2.7.0, pypdf 7.4.2, uharfbuzz 0.57.0, hsluv 5.0.5, plus colour-science, scikit-image, PyWavelets, noisereduce and 80+ verified editing/color/3D/audio/subtitle/QA tools. Honest Windows blockers documented individually (not counted as installed): MLT (no standalone Windows winget package; bundled only in ~500MB+ Shotcut/Kdenlive), vidstab 1.7.4 (incompatible with OpenCV 5.1.0 due to removed cv2.BRISK_create; FFmpeg deshake + vidgear active), plus heavy CUDA/PyTorch/C++ candidates (OpenUSD, COLMAP, SAM 2, Real-ESRGAN, RIFE, faster-whisper, Natron, Kdenlive, etc.)."
     }
   ]
 }
