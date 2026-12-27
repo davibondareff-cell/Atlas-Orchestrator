@@ -79,7 +79,10 @@
       "title": "Audit release and hand off correction tasks",
       "state": "pending",
       "depends_on": [
-        "AM-005"
+        "AM-005",
+        "AM-GEN-001",
+        "AM-NOXY-001",
+        "AM-SOCIAL-001"
       ],
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     },
@@ -132,9 +135,29 @@
       "role": "antigravity",
       "title": "Implement opt-in social publishing adapters and scheduling",
       "depends_on": [
-        "AM-CINE-003"
+        "AM-002"
       ],
-      "acceptance": "Use documented official APIs and authorized account scopes for YouTube, Instagram, TikTok and Facebook where supported. Queue, schedule, pause, retry, deduplicate and verify post IDs; mock tests only until actual account authorization. No uploads or paid APIs without configured consent; keep tokens out of Git.",
+      "acceptance": "Use documented official APIs and authorized account scopes for YouTube, Instagram, TikTok and Facebook where supported. Queue, schedule, pause, retry, deduplicate and verify post IDs; mock tests only until actual account authorization. No uploads or paid APIs without configured consent; keep tokens out of Git. Support direct upload of imported or generated MP4, even without editing; use manual and opt-in scheduled modes per docs/generation-social-noxy.md.",
+      "state": "pending"
+    },
+    {
+      "id": "AM-GEN-001",
+      "role": "antigravity",
+      "title": "Connect real video generation engines and verified MP4 output",
+      "depends_on": [
+        "AM-002"
+      ],
+      "acceptance": "Read docs/generation-social-noxy.md. Implement text/image-to-video adapter interface with provider-specific capability and zero-cost default. Generate at least one reproducible real MP4 when eligible compute is available, run progress/cancel/error tests, report access blockers honestly. Do not wait for all 100 tools.",
+      "state": "pending"
+    },
+    {
+      "id": "AM-NOXY-001",
+      "role": "antigravity",
+      "title": "Connect Atlas Motion generation, import and social workflows to NOXY",
+      "depends_on": [
+        "AM-002"
+      ],
+      "acceptance": "Read docs/generation-social-noxy.md. Implement persistent authenticated local interface and job lifecycle; expose create/import/generate/export/prepare/schedule/cancel/status, with mocks for unavailable providers. Respect local project boundaries, cost and publication policies. Verify NOXY integration against real available runtime; do not claim real access with mocks.",
       "state": "pending"
     }
   ],
@@ -222,6 +245,20 @@
       "role": "gpt",
       "action": "done",
       "detail": "integrations/cinema.py and integrations/test_cinema.py, tested with FFmpeg 7.1.6 in Linux: 2 tests passed; 3 synthetic H264 MP4 preview renders in landscape, vertical and square with stabilization, denoise, grade and sharpening. Original retained; Windows and actual social uploads pending. CLI is separate from desktop editor until AM-CINE-003."
+    },
+    {
+      "time": "2026-12-27T03:15:30.626Z",
+      "task": "AM-GEN-001",
+      "role": "antigravity",
+      "action": "submitted",
+      "detail": "Explicit generation and NOXY control scope"
+    },
+    {
+      "time": "2026-12-27T03:15:30.626Z",
+      "task": "AM-NOXY-001",
+      "role": "antigravity",
+      "action": "submitted",
+      "detail": "Explicit generation and NOXY control scope"
     }
   ]
 }
