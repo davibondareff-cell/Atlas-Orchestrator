@@ -129,7 +129,7 @@
         "AM-CINE-001",
         "AM-CINE-002"
       ],
-      "acceptance": "Integrate renderer into existing editor with original storyboard, shot controls, perspective/real camera separation and continuity references. Test game footage and exports on Windows.",
+      "acceptance": "Integrate renderer into existing editor with original storyboard, shot controls, perspective/real camera separation and continuity references. Test game footage and exports on Windows. Include original anime, short-film and episode workflows with script, scenes, shot-level generation/retries, character continuity, audio/subtitles and final assembly; see docs/longform-and-trend-extension.md. Future trends extension stays in roadmap until explicitly activated.",
       "state": "pending"
     },
     {
