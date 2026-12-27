@@ -110,7 +110,8 @@
         "AM-NOXY-001",
         "AM-SOCIAL-001",
         "AM-REF-002",
-        "AM-POLISH-002"
+        "AM-POLISH-002",
+        "AM-DIRECTOR-002"
       ],
       "acceptance": "Review test artifacts, verify scope, flag any incomplete or unverified functionality and assign fixes."
     },
@@ -237,6 +238,31 @@
       ],
       "acceptance": "Add local quality inspection (black/frozen frames, silence, format and objective aligned-source metrics) and optional debanding, deflicker, high-quality resampling and interpolation; validate with synthetic media.",
       "evidence": "Published integrations/polish.py, test_polish.py and docs/final-polish.md. Three tests passed against FFmpeg 7.1.6: black/freeze/silence detection on synthetic footage, loudness/format analysis, identical-source SSIM/PSNR comparison, deband/deflicker/audio normalization render, 24->30 fps interpolated MP4, Lanczos 720p export, original retained. Nine new candidate tools/runtime variants documented, not installed. Windows UI integration and GPU tests pending AM-POLISH-002."
+    },
+    {
+      "id": "AM-DIRECTOR-001",
+      "role": "gpt",
+      "title": "Build structured narrative continuity checks and real montage tools",
+      "state": "running",
+      "depends_on": [
+        "AM-REF-001",
+        "AM-CINE-001"
+      ],
+      "acceptance": "Implement continuity state and shot prompts with explicit intentional transitions; local montage trimming, zoom, slow motion, cuts and fades; original Blender background/compositing test where available.",
+      "lease": "direction-1798343070402",
+      "lease_until": "2026-12-27T04:44:30.402Z"
+    },
+    {
+      "id": "AM-DIRECTOR-002",
+      "role": "antigravity",
+      "title": "Integrate Director continuity, editing and Blender compositing in Atlas Motion",
+      "state": "pending",
+      "depends_on": [
+        "AM-DIRECTOR-001",
+        "AM-CINE-003",
+        "AM-REF-002"
+      ],
+      "acceptance": "Read docs/director-editing.md. Reuse installed Blender, FFmpeg, OTIO, MoviePy, OpenCV; integrate real edits, narrative continuity, original scene/background cameras and compositing. Review additional candidate tools and install only verified compatible additions. Validate on Windows and distinguish deterministic state checks from semantic video verification."
     }
   ],
   "events": [
@@ -519,6 +545,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:44:30.402Z",
+      "task": "AM-DIRECTOR-001",
+      "role": "gpt",
+      "action": "claimed",
+      "detail": "Director and montage module"
     }
   ]
 }
