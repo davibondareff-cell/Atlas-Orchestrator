@@ -25,13 +25,12 @@
       "id": "AM-001",
       "role": "gpt",
       "title": "Define Atlas Motion architecture and PromptAtlas integration",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AO-002"
       ],
       "acceptance": "Document validated integration contract, project boundaries, resource budget, UX and acceptance criteria using actual PromptAtlas environment findings.",
-      "lease": "integration-1798340702060",
-      "lease_until": "2026-12-27T04:05:02.060Z"
+      "evidence": "docs/atlas-motion.md and integrations/video.html map both PromptAtlas record and PromptLab export formats using AO-002 findings. Node contract tests passed. Windows UI and render tests pending."
     },
     {
       "id": "AM-002",
@@ -41,7 +40,7 @@
       "depends_on": [
         "AM-001"
       ],
-      "acceptance": "Original minimal dark metallic UI, project import/export and verified local editor shell."
+      "acceptance": "Original minimal dark metallic UI, project import/export and verified local editor shell. Integrate integrations/video.html into the same editor per docs/atlas-motion.md and verify in Windows, including import, selection and export. Report provider render status separately."
     },
     {
       "id": "AM-003",
@@ -131,6 +130,13 @@
       "role": "gpt",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:05:21.236Z",
+      "task": "AM-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "docs/atlas-motion.md and integrations/video.html map both PromptAtlas record and PromptLab export formats using AO-002 findings. Node contract tests passed. Windows UI and render tests pending."
     }
   ]
 }
