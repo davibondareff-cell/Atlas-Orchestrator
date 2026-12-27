@@ -188,6 +188,29 @@
       ],
       "acceptance": "Read docs/reference-learning.md. Integrate official accessible links and permitted video analysis, the creative skills catalog, local searchable structured reference cards and original template workflows. Verify real available multimodal access within resource/cost constraints. No unauthorized media downloads or secret data in the public repo. User corrections improve future output; do not claim model weight training or perfect understanding. Reuse integrations/references.py and docs/reference-cli.md; verify the local UI and real semantic analysis separately.",
       "state": "pending"
+    },
+    {
+      "id": "AO-AUTO-001",
+      "role": "gpt",
+      "title": "Implement account-authenticated automatic agent relays",
+      "state": "running",
+      "depends_on": [
+        "AO-001"
+      ],
+      "acceptance": "Local dispatcher with approved task scope, account session checks, lease publication, bounded runtime, private logs and automated handoff tests; no API-key fallback.",
+      "lease": "auto-1798342355653",
+      "lease_until": "2026-12-27T04:32:35.653Z"
+    },
+    {
+      "id": "AO-AUTO-002",
+      "role": "antigravity",
+      "title": "Verify and activate account-authenticated relay on Windows",
+      "state": "pending",
+      "depends_on": [
+        "AO-AUTO-001",
+        "AO-002"
+      ],
+      "acceptance": "Read docs/automatic-relay.md. Verify local Codex and AGY sessions, sandbox and no paid overage configuration; run offline tests then bounded live no-extra-cost pilot when both account sessions qualify. Do not launch while a worker for the same role remains active. Configure trusted task/workspace verification policies and report actual activation and blockers."
     }
   ],
   "events": [
@@ -379,6 +402,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:32:35.653Z",
+      "task": "AO-AUTO-001",
+      "role": "gpt",
+      "action": "claimed",
+      "detail": "Implement dispatcher"
     }
   ]
 }
