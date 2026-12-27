@@ -131,9 +131,8 @@
         "AM-CINE-002"
       ],
       "acceptance": "Integrate renderer into existing editor with original storyboard, shot controls, perspective/real camera separation and continuity references. Test game footage and exports on Windows. Include original anime, short-film and episode workflows with script, scenes, shot-level generation/retries, character continuity, audio/subtitles and final assembly; see docs/longform-and-trend-extension.md. Future trends extension stays in roadmap until explicitly activated.",
-      "state": "running",
-      "lease": "ee14237fa51f4fe79111ae0fc27c811a",
-      "lease_until": "2026-12-27T04:27:07+00:00"
+      "state": "done",
+      "evidence": "Completed AM-CINE-003 in Atlas Motion desktop app on Windows 10.0.19045 x64. Integrated verified FFmpeg cinematic renderer (film/vertical/square, grades neutral/cinema/fantasy/dark, deshake, hqdn3d, unsharp, loudnorm, preserving original source) into unified dark metallic UI tab (Cine / Storyboard / 3D) alongside original production templates (game_trailer, character_intro, transformation, combat, anime_episode, short_film), script & character continuity sheets, explicit camera_mode separation (2d_reframe vs genuine 3d_blender/3d_godot camera rigs), shot-level render & single-shot retry without re-rendering full production, OpenTimelineIO (.otio) export, audio/LUFS and SRT/ASS/VTT assembly. Verified with pytest tests/test_cinema_studio.py -v: 2 passed in 43.22s (synthetic gameplay MP4 finished to film/vertical/square preserving original + Anime Short Episode 3-shot storyboard rendered with genuine Blender 5.3.0 headless 3D camera animation, single-shot angle edit & retry verified, full H264/AAC master + film/vertical + .otio + subtitles assembled). Future trends extension kept out of active services per roadmap."
     },
     {
       "id": "AM-SOCIAL-001",
@@ -349,6 +348,13 @@
       "role": "gpt",
       "action": "done",
       "detail": "integrations/references.py + test_references.py and docs/reference-cli.md; 4 tests passed including real FFmpeg synthetic cut/luminance analysis, explicit provenance, inaccessible link status, persistent correction and seven storyboard templates. Full existing queue/render/selector regression passed (14 Python tests and Node suite). Semantic analysis and Windows integration remain AM-REF-002."
+    },
+    {
+      "time": "2026-12-27T03:30:24+00:00",
+      "task": "AM-CINE-003",
+      "role": "antigravity",
+      "action": "done",
+      "detail": "Completed AM-CINE-003 in Atlas Motion desktop app on Windows 10.0.19045 x64. Integrated verified FFmpeg cinematic renderer (film/vertical/square, grades neutral/cinema/fantasy/dark, deshake, hqdn3d, unsharp, loudnorm, preserving original source) into unified dark metallic UI tab (Cine / Storyboard / 3D) alongside original production templates (game_trailer, character_intro, transformation, combat, anime_episode, short_film), script & character continuity sheets, explicit camera_mode separation (2d_reframe vs genuine 3d_blender/3d_godot camera rigs), shot-level render & single-shot retry without re-rendering full production, OpenTimelineIO (.otio) export, audio/LUFS and SRT/ASS/VTT assembly. Verified with pytest tests/test_cinema_studio.py -v: 2 passed in 43.22s (synthetic gameplay MP4 finished to film/vertical/square preserving original + Anime Short Episode 3-shot storyboard rendered with genuine Blender 5.3.0 headless 3D camera animation, single-shot angle edit & retry verified, full H264/AAC master + film/vertical + .otio + subtitles assembled). Future trends extension kept out of active services per roadmap."
     }
   ]
 }
