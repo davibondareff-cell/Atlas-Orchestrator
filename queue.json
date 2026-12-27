@@ -173,9 +173,8 @@
         "AO-001"
       ],
       "acceptance": "Read docs/reference-learning.md. Implement a local reference schema, deterministic video analysis on synthetic/user-authorized footage, original storyboard templates and preference-aware prompt contracts. Test provenance, inaccessible-reference status and correction support.",
-      "state": "running",
-      "lease": "refs-1798341925721",
-      "lease_until": "2026-12-27T04:25:25.721Z"
+      "state": "done",
+      "evidence": "integrations/references.py + test_references.py and docs/reference-cli.md; 4 tests passed including real FFmpeg synthetic cut/luminance analysis, explicit provenance, inaccessible link status, persistent correction and seven storyboard templates. Full existing queue/render/selector regression passed (14 Python tests and Node suite). Semantic analysis and Windows integration remain AM-REF-002."
     },
     {
       "id": "AM-REF-002",
@@ -185,7 +184,7 @@
         "AM-002",
         "AM-REF-001"
       ],
-      "acceptance": "Read docs/reference-learning.md. Integrate official accessible links and permitted video analysis, the creative skills catalog, local searchable structured reference cards and original template workflows. Verify real available multimodal access within resource/cost constraints. No unauthorized media downloads or secret data in the public repo. User corrections improve future output; do not claim model weight training or perfect understanding.",
+      "acceptance": "Read docs/reference-learning.md. Integrate official accessible links and permitted video analysis, the creative skills catalog, local searchable structured reference cards and original template workflows. Verify real available multimodal access within resource/cost constraints. No unauthorized media downloads or secret data in the public repo. User corrections improve future output; do not claim model weight training or perfect understanding. Reuse integrations/references.py and docs/reference-cli.md; verify the local UI and real semantic analysis separately.",
       "state": "pending"
     }
   ],
@@ -343,6 +342,13 @@
       "role": "antigravity",
       "action": "claimed",
       "detail": ""
+    },
+    {
+      "time": "2026-12-27T03:27:17.497Z",
+      "task": "AM-REF-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "integrations/references.py + test_references.py and docs/reference-cli.md; 4 tests passed including real FFmpeg synthetic cut/luminance analysis, explicit provenance, inaccessible link status, persistent correction and seven storyboard templates. Full existing queue/render/selector regression passed (14 Python tests and Node suite). Semantic analysis and Windows integration remain AM-REF-002."
     }
   ]
 }
