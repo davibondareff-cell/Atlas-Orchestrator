@@ -1,0 +1,14 @@
+{
+  "schema":"atlas-motion/benchmark@1",
+  "goal":"Compare generation engines using identical original scenes and transparent constraints.",
+  "target":{"duration_seconds":5,"aspect_ratio":"16:9","audio":"silent"},
+  "criteria":["prompt_adherence","identity","temporal_coherence","motion_physics","camera","visual_fidelity"],
+  "cases":[
+    {"id":"identity","mode":"image-to-video","needs_reference":true,"prompt":"An original silver-armored fantasy mage with short violet hair holds a bronze staff. She turns her head slowly, breathes naturally and raises the same staff. Preserve facial features, hair, costume and prop geometry throughout. Medium stationary camera, soft violet rim light."},
+    {"id":"physics","mode":"text-to-video","needs_reference":false,"prompt":"Three differently colored spheres roll down a shallow stone ramp, collide gently and stop in distinct positions. Keep all three spheres visible, conserve object identity and show plausible momentum and contact. Locked wide camera."},
+    {"id":"camera","mode":"text-to-video","needs_reference":false,"prompt":"An original small stone courtyard with one blue crystal pillar and two copper arches. Camera dollies slowly sideways behind the nearest arch, revealing the crystal through parallax. Preserve the geometry and positions of all structures. No cuts."},
+    {"id":"combat","mode":"image-to-video","needs_reference":true,"prompt":"Two original fantasy duelists exchange one clearly readable magical dodge and counterattack, then settle into guarded stances. Maintain distinct silhouettes, weapons, hands and positions. Wide three-quarter view with a restrained tracking move."},
+    {"id":"anime","mode":"image-to-video","needs_reference":true,"prompt":"An original hand-drawn-style animated adventurer stands on a windy bridge, looks toward the horizon and smiles. Hair and cloth react gently to the wind. Preserve the character design and line style; use clear anticipation and expressive but controlled motion."},
+    {"id":"continuity","mode":"image-to-video","needs_reference":true,"prompt":"An original armored traveler places a copper lantern on a stone ledge, takes a step back and turns toward the doorway. The lantern stays on the ledge and remains lit. Stable framing, continuous action, no unexpected changes of costume or location."}
+  ]
+}
