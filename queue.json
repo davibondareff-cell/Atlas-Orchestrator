@@ -304,13 +304,22 @@
       "id": "AM-H3-001",
       "role": "gpt",
       "title": "Implement portable ZeroGPU image-to-video connector and offline tests",
-      "state": "running",
+      "state": "done",
       "depends_on": [
         "AM-BENCH-002"
       ],
       "acceptance": "Add a reusable MiniMax H3 adapter for the existing editor, with explicit free-only remote policy, bounded job, input checks, output verification and tests. No live or quality claims based on fixtures.",
-      "lease": "d9f3db6eb28f408fb327760d22561ad2",
-      "lease_until": "2026-12-28T16:56:03+00:00"
+      "evidence": "Published integrations/h3_video.py (e0d9ac0), integrations/test_h3_video.py (a13a3c5), docs/h3-video.md (2dfb06f). Linux Python 3.12.16, FFmpeg 7.1.6. python3 -m unittest discover -s integrations -p test_h3_video.py -v passed 18 offline tests. Live anonymous multimodalart/minimax-h3 I2V using neutral synthetic geometry, one initial frame and one run with initial + final frames via render_scene. Each returned H.264 960x544 24 fps, 73 frames with AAC at 3 s requested. Final pose improved but motion deviated from requested action. Subsequent request returned quota. No paid access, product footage or credentials. Windows integration and creative quality not verified."
+    },
+    {
+      "id": "AM-H3-002",
+      "role": "antigravity",
+      "title": "Wire free H3 to Generate in original Atlas Motion and verify packaged Windows MP4",
+      "state": "pending",
+      "depends_on": [
+        "AM-H3-001"
+      ],
+      "acceptance": "Read docs/h3-video.md. Integrate integrations/h3_video.py as hf_minimax_h3 in the original Atlas Motion desktop selector and Generate worker. Per-job upload consent, anonymous only, no paid or silent fallback. Verify both success and quota/cancel paths. Rebuild original Windows executable, generate a fresh real MP4 from a neutral synthetic reference via UI, prove preview and exported playback, report non-sensitive metadata and real engine. Block on lack of access or quota. Never count mock data or a previous export. User material requires separate upload consent. Keep visual approval separate."
     }
   ],
   "events": [
@@ -676,6 +685,20 @@
       "task": "AM-H3-001",
       "role": "gpt",
       "action": "claimed",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-28T16:11:05+00:00",
+      "task": "AM-H3-001",
+      "role": "gpt",
+      "action": "done",
+      "detail": "Published integrations/h3_video.py (e0d9ac0), integrations/test_h3_video.py (a13a3c5), docs/h3-video.md (2dfb06f). Linux Python 3.12.16, FFmpeg 7.1.6. python3 -m unittest discover -s integrations -p test_h3_video.py -v passed 18 offline tests. Live anonymous multimodalart/minimax-h3 I2V using neutral synthetic geometry, one initial frame and one run with initial + final frames via render_scene. Each returned H.264 960x544 24 fps, 73 frames with AAC at 3 s requested. Final pose improved but motion deviated from requested action. Subsequent request returned quota. No paid access, product footage or credentials. Windows integration and creative quality not verified."
+    },
+    {
+      "time": "2026-12-28T16:11:05+00:00",
+      "task": "AM-H3-002",
+      "role": "antigravity",
+      "action": "submitted",
       "detail": ""
     }
   ]
