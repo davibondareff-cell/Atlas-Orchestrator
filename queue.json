@@ -320,8 +320,8 @@
         "AM-H3-001"
       ],
       "acceptance": "Read docs/h3-video.md. Integrate integrations/h3_video.py as hf_minimax_h3 in the original Atlas Motion desktop selector and Generate worker. Per-job upload consent, anonymous only, no paid or silent fallback. Verify both success and quota/cancel paths. Rebuild original Windows executable, generate a fresh real MP4 from a neutral synthetic reference via UI, prove preview and exported playback, report non-sensitive metadata and real engine. Block on lack of access or quota. Never count mock data or a previous export. User material requires separate upload consent. Keep visual approval separate.",
-      "lease": "f4bad86b22f749119d3d39814a4b4e2c",
-      "lease_until": "2026-12-28T18:17:44+00:00"
+      "lease": "65d94370604c4974a0d7fad0e1aadc9c",
+      "lease_until": "2026-12-28T21:40:52+00:00"
     }
   ],
   "events": [
@@ -705,6 +705,20 @@
     },
     {
       "time": "2026-12-28T16:17:44+00:00",
+      "task": "AM-H3-002",
+      "role": "antigravity",
+      "action": "claimed",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-28T19:40:52+00:00",
+      "task": "AM-H3-002",
+      "role": "antigravity",
+      "action": "lease_expired",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-28T19:40:52+00:00",
       "task": "AM-H3-002",
       "role": "antigravity",
       "action": "claimed",
